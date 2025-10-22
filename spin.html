@@ -1,0 +1,926 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DKB Level Up - Spin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 20px;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: white;
+        }
+
+        .container {
+            max-width: 100%;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .wheel-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            width: 100%;
+        }
+
+        .wheel-container {
+            position: relative;
+            width: min(90vw, 90vh, 700px);
+            height: min(90vw, 90vh, 700px);
+            margin: 20px;
+        }
+
+        .wheel {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: none;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3), 0 0 0 8px #fff, 0 0 0 12px #333;
+            cursor: pointer;
+            background: conic-gradient(from 0deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #ffeaa7, #dda0dd, #98d8c8, #f7dc6f);
+        }
+
+        .wheel.spinning {
+            cursor: not-allowed;
+            transition: transform 10s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .wheel-segment {
+            position: absolute;
+            width: 50%;
+            height: 50%;
+            transform-origin: 100% 100%;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 14px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            padding-top: 20px;
+            overflow: hidden;
+        }
+
+        .wheel-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 160px;
+            height: 160px;
+            background: linear-gradient(145deg, #333, #555);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Fredoka One', cursive;
+            font-size: 16px;
+            text-align: center;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3), inset 0 2px 4px rgba(255,255,255,0.1);
+            z-index: 10;
+            line-height: 1.2;
+        }
+
+        .pointer {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 25px solid transparent;
+            border-right: 25px solid transparent;
+            border-top: 50px solid #ff4757;
+            z-index: 20;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+        }
+
+        .controls {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            width: min(90vw, 600px);
+            max-width: 600px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        .controls h2 {
+            font-family: 'Fredoka One', cursive;
+            margin: 0 0 20px 0;
+            text-align: center;
+            font-size: 24px;
+        }
+
+        .name-input {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .name-input input {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            background: rgba(255,255,255,0.9);
+            color: #333;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(145deg, #ff6b6b, #ee5a52);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255,107,107,0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255,107,107,0.6);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(145deg, #4ecdc4, #45b7d1);
+            color: white;
+            box-shadow: 0 4px 15px rgba(78,205,196,0.4);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(78,205,196,0.6);
+        }
+
+        .btn-accent {
+            background: linear-gradient(145deg, #ffeaa7, #fdcb6e);
+            color: #333;
+            box-shadow: 0 4px 15px rgba(255,234,167,0.4);
+        }
+
+        .btn-accent:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255,234,167,0.6);
+        }
+
+        .names-list {
+            max-height: 200px;
+            overflow-y: auto;
+            margin: 20px 0;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 15px;
+        }
+
+        .name-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .name-item:last-child {
+            border-bottom: none;
+        }
+
+        .delete-btn {
+            background: #ff4757;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 4px 8px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .result-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .result-content {
+            background: linear-gradient(145deg, #667eea, #764ba2);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            transform: scale(0);
+            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .result-content.show {
+            transform: scale(1);
+        }
+
+        .result-content h2 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 32px;
+            margin: 0 0 20px 0;
+            color: #ffeaa7;
+        }
+
+        .result-content .winner {
+            font-size: 28px;
+            font-weight: 700;
+            color: white;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .control-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .wheel-container {
+                width: min(85vw, 85vh, 500px);
+                height: min(85vw, 85vh, 500px);
+                margin: 10px;
+            }
+            
+            .controls {
+                width: 90vw;
+                padding: 20px;
+            }
+            
+            .title {
+                font-size: 36px;
+                margin-bottom: 20px;
+            }
+        }
+
+        .title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 48px;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            background: linear-gradient(45deg, #ffeaa7, #fdcb6e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body>
+    
+    
+    <div class="container">
+        <div class="wheel-section">
+            <div class="wheel-container">
+                <div class="pointer"></div>
+                <div class="wheel" id="wheel">
+                    <div class="wheel-center" id="wheelCenter">
+                        Click to spin<br>or press<br>Ctrl+Enter
+                    </div>
+                </div>
+            </div>
+            
+            <div class="control-buttons">
+                <button class="btn btn-primary" onclick="spinWheel()">🎲 PUTAR RODA</button>
+                <button class="btn btn-secondary" onclick="shuffleNames()">🔀 ACAK NAMA</button>
+            </div>
+        </div>
+
+        <div class="controls">
+            <h2>⚙️ Pengaturan</h2>
+            
+            <div class="name-input">
+                <input type="text" id="nameInput" placeholder="Masukkan nama..." maxlength="30">
+                <button class="btn btn-accent" onclick="addName()">➕ Tambah</button>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 10px; font-weight: 600;">📝 Atau masukkan banyak nama sekaligus:</label>
+                <textarea 
+                    id="bulkNameInput" 
+                    placeholder="Masukkan daftar nama (satu nama per baris):&#10;&#10;Rizky Alfandi&#10;FINA ADHAR&#10;MELY ANGRAINI MELLOLO&#10;ANDI NAURA SALSABILA&#10;..."
+                    style="width: 100%; height: 120px; padding: 12px; border: none; border-radius: 10px; font-size: 14px; background: rgba(255,255,255,0.9); color: #333; resize: vertical; font-family: 'Poppins', sans-serif;"
+                ></textarea>
+                <div style="display: flex; gap: 10px; margin-top: 10px;">
+                    <button class="btn btn-primary" onclick="addBulkNames()" style="flex: 1;">📋 Tambah Semua Nama</button>
+                    <button class="btn btn-secondary" onclick="replaceBulkNames()" style="flex: 1;">🔄 Ganti Semua Nama</button>
+                </div>
+            </div>
+
+            <div class="names-list" id="namesList"></div>
+            
+            <button class="btn btn-secondary" onclick="resetToDefault()" style="width: 100%;">
+                🔄 Reset ke Default
+            </button>
+        </div>
+    </div>
+
+    <div class="result-modal" id="resultModal">
+        <div class="result-content" id="resultContent">
+            <h2>🎉 HASIL 🎉</h2>
+            <div class="winner" id="winnerName"></div>
+            <div style="display: flex; gap: 10px; justify-content: center; margin-top: 20px;">
+                <button class="btn btn-primary" onclick="closeResult()">Tutup</button>
+                <button class="btn btn-secondary" onclick="removeWinnerAndClose()">🗑️ Hapus & Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let names = ['Rohim', 'Fiqran', 'Ali', 'Intje', 'Epik', 'Rahmat', 'Amalya', 'Destin'];
+        let isSpinning = false;
+        let currentRotation = 0;
+        
+        const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#ffeaa7', '#dda0dd', '#98d8c8', '#f7dc6f'];
+
+        // Audio context untuk suara
+        let audioContext;
+        let clickBuffer, winBuffer, suspenseBuffer;
+        let suspenseSource = null;
+
+        function initAudio() {
+            try {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                createClickSound();
+                createWinSound();
+                loadSuspenseMusic();
+            } catch (e) {
+                console.log('Audio tidak didukung');
+            }
+        }
+
+        function createClickSound() {
+            if (!audioContext) return;
+            
+            clickBuffer = audioContext.createBuffer(1, audioContext.sampleRate * 0.1, audioContext.sampleRate);
+            const data = clickBuffer.getChannelData(0);
+            
+            for (let i = 0; i < data.length; i++) {
+                data[i] = Math.random() * 0.3 * Math.sin(i * 0.01);
+            }
+        }
+
+        function createWinSound() {
+            if (!audioContext) return;
+            
+            winBuffer = audioContext.createBuffer(1, audioContext.sampleRate * 0.5, audioContext.sampleRate);
+            const data = winBuffer.getChannelData(0);
+            
+            for (let i = 0; i < data.length; i++) {
+                const t = i / audioContext.sampleRate;
+                data[i] = Math.sin(2 * Math.PI * 440 * t) * Math.exp(-t * 3) * 0.3;
+            }
+        }
+
+        function loadSuspenseMusic() {
+            if (!audioContext) return;
+            
+            // Load external audio file
+            fetch('/back.mp3')
+                .then(response => response.arrayBuffer())
+                .then(data => audioContext.decodeAudioData(data))
+                .then(buffer => {
+                    suspenseBuffer = buffer;
+                    console.log('Backsound berhasil dimuat!');
+                })
+                .catch(error => {
+                    console.log('Gagal memuat backsound.mp3, menggunakan musik default');
+                    createDefaultSuspenseMusic();
+                });
+        }
+
+        function createDefaultSuspenseMusic() {
+            if (!audioContext) return;
+            
+            const duration = 10; // 10 detik
+            suspenseBuffer = audioContext.createBuffer(2, audioContext.sampleRate * duration, audioContext.sampleRate);
+            const leftChannel = suspenseBuffer.getChannelData(0);
+            const rightChannel = suspenseBuffer.getChannelData(1);
+            
+            for (let i = 0; i < suspenseBuffer.length; i++) {
+                const t = i / audioContext.sampleRate;
+                const progress = t / duration; // 0 to 1
+                
+                // Deep orchestral bass - low frequency rumble
+                const bassFreq = 40 + Math.sin(t * 0.5) * 10;
+                const orchestralBass = Math.sin(2 * Math.PI * bassFreq * t) * (0.3 + progress * 0.4);
+                
+                // Dramatic string section - minor chord progression
+                const stringBase = 220; // A3
+                const string1 = Math.sin(2 * Math.PI * stringBase * t) * 0.2; // A
+                const string2 = Math.sin(2 * Math.PI * (stringBase * 1.189) * t) * 0.18; // Bb (minor 2nd)
+                const string3 = Math.sin(2 * Math.PI * (stringBase * 1.498) * t) * 0.16; // F (minor 6th)
+                const string4 = Math.sin(2 * Math.PI * (stringBase * 1.782) * t) * 0.14; // Ab (minor 7th)
+                
+                // String tremolo effect
+                const tremolo = 1 + Math.sin(2 * Math.PI * 6 * t) * 0.3;
+                const strings = (string1 + string2 + string3 + string4) * tremolo * (0.4 + progress * 0.6);
+                
+                // Dramatic timpani hits - getting more frequent
+                const timpaniInterval = 2 - progress * 1.5; // From every 2 seconds to every 0.5 seconds
+                const timpaniHit = Math.sin(2 * Math.PI * 80 * t) * Math.exp(-((t % timpaniInterval) * 12)) * 0.5;
+                
+                // Cinematic brass stabs - dramatic punctuation
+                const brassFreq = 174.61; // F3
+                const brassStab = Math.sin(2 * Math.PI * brassFreq * t) * Math.sin(2 * Math.PI * (brassFreq * 1.25) * t);
+                const brassPattern = Math.exp(-((t % 1.5) * 8)) * (0.3 + progress * 0.4);
+                const brass = brassStab * brassPattern;
+                
+                // High tension strings - creates anxiety
+                const highStringFreq = 880 + Math.sin(t * 3) * 100 + progress * 200;
+                const highStrings = Math.sin(2 * Math.PI * highStringFreq * t) * progress * 0.15;
+                
+                // Orchestral crash/cymbal swells
+                const crashIntensity = Math.pow(progress, 2) * 0.2;
+                const crash = (Math.random() - 0.5) * crashIntensity;
+                
+                // Low frequency pulse - like a heartbeat but more ominous
+                const pulseFreq = 1.2 + progress * 0.8; // Getting faster
+                const pulse = Math.sin(2 * Math.PI * pulseFreq * t) * Math.exp(-((t % (1/pulseFreq)) * 15)) * 0.4;
+                
+                // Combine all elements with cinematic mixing
+                const sample = orchestralBass + strings + pad + timpaniHit + brass + highStrings + crash + pulse;
+                
+                // Apply some stereo width
+                leftChannel[i] = sample * 0.7 + (strings * 0.1) + (highStrings * 0.1);
+                rightChannel[i] = sample * 0.7 + (brass * 0.1) + (pad * 0.1);
+            }
+        }
+
+        function playSound(buffer) {
+            if (!audioContext || !buffer) return;
+            
+            const source = audioContext.createBufferSource();
+            source.buffer = buffer;
+            source.connect(audioContext.destination);
+            source.start();
+        }
+
+        function playSuspenseMusic() {
+            if (!audioContext || !suspenseBuffer) return;
+            
+            // Stop previous suspense music if playing
+            if (suspenseSource) {
+                try {
+                    suspenseSource.stop();
+                } catch (e) {
+                    // Ignore error if already stopped
+                }
+            }
+            
+            suspenseSource = audioContext.createBufferSource();
+            suspenseSource.buffer = suspenseBuffer;
+            
+            // Add some reverb effect and volume control
+            const gainNode = audioContext.createGain();
+            gainNode.gain.setValueAtTime(0.7, audioContext.currentTime); // Volume sedikit lebih keras
+            
+            suspenseSource.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            // Loop the audio if it's shorter than 10 seconds
+            suspenseSource.loop = true;
+            suspenseSource.start(0, 2);
+            
+            // Stop after exactly 10 seconds
+            setTimeout(() => {
+                if (suspenseSource) {
+                    try {
+                        suspenseSource.stop();
+                    } catch (e) {
+                        // Ignore error if already stopped
+                    }
+                }
+            }, 10000);
+            
+            return suspenseSource;
+        }
+
+        function stopSuspenseMusic() {
+            if (suspenseSource) {
+                try {
+                    suspenseSource.stop();
+                } catch (e) {
+                    // Ignore error if already stopped
+                }
+                suspenseSource = null;
+            }
+        }
+
+        function updateWheel() {
+            const wheel = document.getElementById('wheel');
+            const segmentAngle = 360 / names.length;
+            
+            // Clear existing segments
+            const existingSegments = wheel.querySelectorAll('.wheel-segment');
+            existingSegments.forEach(segment => segment.remove());
+            
+            // Create new segments using SVG for perfect circular segments
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.style.position = 'absolute';
+            svg.style.top = '0';
+            svg.style.left = '0';
+            svg.style.width = '100%';
+            svg.style.height = '100%';
+            svg.style.borderRadius = '50%';
+            svg.setAttribute('viewBox', '0 0 400 400');
+            
+            const centerX = 200;
+            const centerY = 200;
+            const radius = 190;
+            
+            names.forEach((name, index) => {
+                const startAngle = (index * segmentAngle - 90) * (Math.PI / 180);
+                const endAngle = ((index + 1) * segmentAngle - 90) * (Math.PI / 180);
+                
+                const x1 = centerX + radius * Math.cos(startAngle);
+                const y1 = centerY + radius * Math.sin(startAngle);
+                const x2 = centerX + radius * Math.cos(endAngle);
+                const y2 = centerY + radius * Math.sin(endAngle);
+                
+                const largeArcFlag = segmentAngle > 180 ? 1 : 0;
+                
+                const pathData = [
+                    `M ${centerX} ${centerY}`,
+                    `L ${x1} ${y1}`,
+                    `A ${radius} ${radius} 0 ${largeArcFlag} 1 ${x2} ${y2}`,
+                    'Z'
+                ].join(' ');
+                
+                const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                path.setAttribute('d', pathData);
+                path.setAttribute('fill', colors[index % colors.length]);
+                path.setAttribute('stroke', '#fff');
+                path.setAttribute('stroke-width', '2');
+                
+                svg.appendChild(path);
+                
+                // Add text with dynamic sizing
+                const textAngle = (index + 0.5) * segmentAngle - 90;
+                const textRadius = radius * 0.7;
+                const textX = centerX + textRadius * Math.cos(textAngle * Math.PI / 180);
+                const textY = centerY + textRadius * Math.sin(textAngle * Math.PI / 180);
+                
+                // Calculate optimal font size based on segment size and text length
+                let fontSize = 20;
+                if (names.length > 20) {
+                    fontSize = 12;
+                } else if (names.length > 15) {
+                    fontSize = 14;
+                } else if (names.length > 10) {
+                    fontSize = 16;
+                } else if (names.length > 8) {
+                    fontSize = 18;
+                }
+                
+                // Adjust font size based on text length
+                const maxCharsPerLine = Math.max(8, Math.floor(segmentAngle / 8));
+                if (name.length > maxCharsPerLine) {
+                    fontSize = Math.max(10, fontSize - 2);
+                }
+                
+                // Create text element
+                const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                text.setAttribute('x', textX);
+                text.setAttribute('y', textY);
+                text.setAttribute('text-anchor', 'middle');
+                text.setAttribute('dominant-baseline', 'middle');
+                text.setAttribute('fill', 'white');
+                text.setAttribute('font-family', 'Poppins, sans-serif');
+                text.setAttribute('font-weight', '600');
+                text.setAttribute('font-size', fontSize);
+                text.setAttribute('text-shadow', '2px 2px 4px rgba(0,0,0,0.5)');
+                text.setAttribute('transform', `rotate(${textAngle}, ${textX}, ${textY})`);
+                
+                // Handle long text by splitting into multiple lines
+                if (name.length > maxCharsPerLine && segmentAngle > 20) {
+                    const words = name.split(' ');
+                    let lines = [];
+                    let currentLine = '';
+                    
+                    words.forEach(word => {
+                        if ((currentLine + word).length <= maxCharsPerLine) {
+                            currentLine += (currentLine ? ' ' : '') + word;
+                        } else {
+                            if (currentLine) lines.push(currentLine);
+                            currentLine = word;
+                        }
+                    });
+                    if (currentLine) lines.push(currentLine);
+                    
+                    // Limit to 2 lines maximum
+                    if (lines.length > 2) {
+                        lines = [lines[0], lines.slice(1).join(' ')];
+                        if (lines[1].length > maxCharsPerLine) {
+                            lines[1] = lines[1].substring(0, maxCharsPerLine - 3) + '...';
+                        }
+                    }
+                    
+                    lines.forEach((line, lineIndex) => {
+                        const tspan = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+                        tspan.setAttribute('x', textX);
+                        tspan.setAttribute('dy', lineIndex === 0 ? `-${(lines.length - 1) * fontSize * 0.3}` : fontSize * 0.8);
+                        tspan.textContent = line;
+                        text.appendChild(tspan);
+                    });
+                } else {
+                    // Single line text, truncate if too long
+                    let displayName = name;
+                    if (name.length > maxCharsPerLine) {
+                        displayName = name.substring(0, maxCharsPerLine - 3) + '...';
+                    }
+                    text.textContent = displayName;
+                }
+                
+                svg.appendChild(text);
+            });
+            
+            // Clear and add SVG
+            wheel.innerHTML = '';
+            wheel.appendChild(svg);
+            
+            // Add center back
+            const center = document.createElement('div');
+            center.className = 'wheel-center';
+            center.id = 'wheelCenter';
+            center.innerHTML = 'Click to spin<br>or press<br>Ctrl+Enter';
+            wheel.appendChild(center);
+        }
+
+        function updateNamesList() {
+            const namesList = document.getElementById('namesList');
+            namesList.innerHTML = '';
+            
+            names.forEach((name, index) => {
+                const nameItem = document.createElement('div');
+                nameItem.className = 'name-item';
+                nameItem.innerHTML = `
+                    <span>${name}</span>
+                    <button class="delete-btn" onclick="removeName(${index})">❌</button>
+                `;
+                namesList.appendChild(nameItem);
+            });
+        }
+
+        function addName() {
+            const input = document.getElementById('nameInput');
+            const name = input.value.trim();
+            
+            if (name && !names.includes(name)) {
+                names.push(name);
+                input.value = '';
+                updateWheel();
+                updateNamesList();
+            }
+        }
+
+        function addBulkNames() {
+            const bulkInput = document.getElementById('bulkNameInput');
+            const nameList = bulkInput.value.trim();
+            
+            if (!nameList) return;
+            
+            const newNames = nameList.split('\n')
+                .map(name => name.trim())
+                .filter(name => name.length > 0 && !names.includes(name));
+            
+            if (newNames.length > 0) {
+                names.push(...newNames);
+                bulkInput.value = '';
+                updateWheel();
+                updateNamesList();
+                
+                // Show success message
+                showTemporaryMessage(`✅ Berhasil menambahkan ${newNames.length} nama baru!`);
+            } else {
+                showTemporaryMessage('⚠️ Tidak ada nama baru yang ditambahkan (mungkin sudah ada atau kosong)');
+            }
+        }
+
+        function replaceBulkNames() {
+            const bulkInput = document.getElementById('bulkNameInput');
+            const nameList = bulkInput.value.trim();
+            
+            if (!nameList) return;
+            
+            const newNames = nameList.split('\n')
+                .map(name => name.trim())
+                .filter(name => name.length > 0);
+            
+            if (newNames.length > 0) {
+                names = [...new Set(newNames)]; // Remove duplicates
+                bulkInput.value = '';
+                updateWheel();
+                updateNamesList();
+                
+                // Show success message
+                showTemporaryMessage(`🔄 Berhasil mengganti dengan ${names.length} nama!`);
+            }
+        }
+
+        function showTemporaryMessage(message) {
+            // Create temporary message element
+            const messageDiv = document.createElement('div');
+            messageDiv.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: linear-gradient(145deg, #4ecdc4, #45b7d1);
+                color: white;
+                padding: 15px 20px;
+                border-radius: 10px;
+                font-weight: 600;
+                box-shadow: 0 4px 15px rgba(78,205,196,0.4);
+                z-index: 1001;
+                transform: translateX(100%);
+                transition: transform 0.3s ease;
+            `;
+            messageDiv.textContent = message;
+            
+            document.body.appendChild(messageDiv);
+            
+            // Animate in
+            setTimeout(() => {
+                messageDiv.style.transform = 'translateX(0)';
+            }, 100);
+            
+            // Animate out and remove
+            setTimeout(() => {
+                messageDiv.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    document.body.removeChild(messageDiv);
+                }, 300);
+            }, 3000);
+        }
+
+        function removeName(index) {
+            if (names.length > 2) {
+                names.splice(index, 1);
+                updateWheel();
+                updateNamesList();
+            }
+        }
+
+        function shuffleNames() {
+            if (isSpinning) return;
+            
+            for (let i = names.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [names[i], names[j]] = [names[j], names[i]];
+            }
+            updateWheel();
+            updateNamesList();
+        }
+
+        function resetToDefault() {
+            names = ['Alice', 'Bob', 'Charlie', 'Diana', 'Eva', 'Frank', 'Grace', 'Henry'];
+            updateWheel();
+            updateNamesList();
+        }
+
+        function spinWheel() {
+            if (isSpinning || names.length === 0) return;
+            
+            isSpinning = true;
+            const wheel = document.getElementById('wheel');
+            const wheelCenter = document.getElementById('wheelCenter');
+            
+            wheel.classList.add('spinning');
+            wheelCenter.textContent = 'DKB Level Up';
+            
+            playSound(clickBuffer);
+            playSuspenseMusic();
+            
+            // Selalu 20 putaran penuh + offset acak untuk keadilan
+            const fullSpins = 20;
+            const randomOffset = Math.random() * 360;
+            const finalRotation = currentRotation + fullSpins * 360 + randomOffset;
+            
+            wheel.style.transform = `rotate(${finalRotation}deg)`;
+            currentRotation = finalRotation; // simpan nilai penuh
+            
+            setTimeout(() => {
+                const segmentAngle = 360 / names.length;
+                const effectiveRotation = finalRotation % 360;
+                const normalized = (360 - effectiveRotation) % 360;
+                const winnerIndex = Math.floor(normalized / segmentAngle) % names.length;
+                const winner = names[winnerIndex];
+                
+                isSpinning = false;
+                wheel.classList.remove('spinning');
+                wheelCenter.innerHTML = 'Click to spin<br>or press<br>Ctrl+Enter';
+                
+                stopSuspenseMusic();
+                playSound(winBuffer);
+                showResult(winner);
+            }, 10000); // Tepat 10 detik
+        }
+
+        function showResult(winner) {
+            const modal = document.getElementById('resultModal');
+            const content = document.getElementById('resultContent');
+            const winnerName = document.getElementById('winnerName');
+            
+            winnerName.textContent = winner;
+            modal.style.display = 'flex';
+            
+            setTimeout(() => {
+                content.classList.add('show');
+            }, 100);
+        }
+
+        function closeResult() {
+            const modal = document.getElementById('resultModal');
+            const content = document.getElementById('resultContent');
+            
+            content.classList.remove('show');
+            setTimeout(() => {
+                modal.style.display = 'none';
+            }, 500);
+        }
+
+        function removeWinnerAndClose() {
+            const winnerName = document.getElementById('winnerName').textContent;
+            const winnerIndex = names.indexOf(winnerName);
+            
+            if (winnerIndex !== -1 && names.length > 2) {
+                names.splice(winnerIndex, 1);
+                updateWheel();
+                updateNamesList();
+                showTemporaryMessage(`🗑️ ${winnerName} telah dihapus dari daftar!`);
+            } else if (names.length <= 2) {
+                showTemporaryMessage('⚠️ Tidak bisa menghapus, minimal harus ada 2 nama!');
+            }
+            
+            closeResult();
+        }
+
+        // Event listeners
+        document.getElementById('wheel').addEventListener('click', spinWheel);
+        
+        document.getElementById('nameInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                addName();
+            }
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key === 'Enter') {
+                e.preventDefault();
+                spinWheel();
+            }
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            initAudio();
+            updateWheel();
+            updateNamesList();
+        });
+
+        // Handle audio context resume (required by some browsers)
+        document.addEventListener('click', function() {
+            if (audioContext && audioContext.state === 'suspended') {
+                audioContext.resume();
+            }
+        }, { once: true });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98ebfc69904b3f7b',t:'MTc2MDQ5NjM4NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

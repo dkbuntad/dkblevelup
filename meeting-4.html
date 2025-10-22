@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DKB Level Up - Meeting 3</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #a7f3d0 0%, #bfdbfe 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeIn 0.8s ease forwards;
+        }
+        
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .excel-table {
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+        
+        .excel-table th, .excel-table td {
+            border: 1px solid #d1d5db;
+            padding: 8px 12px;
+            text-align: center;
+        }
+        
+        .excel-table th {
+            background-color: #f3f4f6;
+            font-weight: 600;
+        }
+        
+        .formula-result {
+            background-color: #dcfce7;
+            color: #166534;
+            font-weight: 600;
+        }
+        
+        .quiz-option {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .quiz-option:hover {
+            background-color: #f0f9ff;
+            border-color: #0ea5e9;
+        }
+        
+        .quiz-option.correct {
+            background-color: #dcfce7;
+            border-color: #16a34a;
+            color: #166534;
+        }
+        
+        .quiz-option.incorrect {
+            background-color: #fef2f2;
+            border-color: #dc2626;
+            color: #991b1b;
+        }
+    </style>
+</head>
+<body class="min-h-full">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <img src="LOGO DKB.png" alt="Logo" class="h-4 w-auto" />
+                    <span class="text-xl font-bold text-gray-800">DKB Level Up - Meeting 4</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-green-600 transition-colors">Beranda</a>
+                    <a href="#materi" class="text-gray-700 hover:text-green-600 transition-colors">Materi</a>
+                    <a href="#aplikasi-kerja" class="text-gray-700 hover:text-green-600 transition-colors">Dunia Kerja</a>
+                    <a href="#latihan" class="text-gray-700 hover:text-green-600 transition-colors">Latihan</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="gradient-bg min-h-full py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="fade-in">
+                <div class="flex justify-center mb-6 pulse-animation">
+                    <img src="LOGO DKB.png" alt="Logo" class="h-16 w-auto" />
+                </div>
+                <h1 class="text-4xl md:text-6xl font-bold text-gray-800 mb-6">
+                    Kuasai Fungsi Tanggal & Waktu di Excel dengan Cara Seru! 🚀
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-600 mb-8 max-w-3xl mx-auto">
+                    Pelajari semua fungsi tanggal dan waktu Excel dari dasar hingga mahir. 
+                    Interaktif, mudah dipahami, dan langsung bisa dipraktikkan!
+                </p>
+                <button onclick="scrollToSection('materi')" class="bg-green-500 hover:bg-green-600 text-white font-bold py-4 px-8 rounded-full text-lg transition-all duration-300 transform hover:scale-105 shadow-lg">
+                    Mulai Belajar Sekarang 🎯
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Materi Section -->
+    <section id="materi" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">📚 Materi Pembelajaran</h2>
+                <p class="text-xl text-gray-600">Pelajari fungsi-fungsi penting untuk mengelola tanggal dan waktu</p>
+            </div>
+
+            <!-- Kategori 1: Fungsi Tanggal Dasar -->
+            <div class="mb-16">
+                <h3 class="text-2xl font-bold text-green-600 mb-8 flex items-center">
+                    <span class="text-3xl mr-3">📅</span>
+                    Fungsi Tanggal dan Waktu Dasar
+                </h3>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- DATE Function -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">DATE - Membuat Tanggal</h4>
+                        <p class="text-gray-600 mb-4">Membuat tanggal dari tahun, bulan, dan hari terpisah</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <code class="text-blue-600 font-mono">=DATE(tahun, bulan, hari)</code>
+                        </div>
+                        <table class="excel-table w-full mb-4">
+                            <thead>
+                                <tr>
+                                    <th>A</th>
+                                    <th>B</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>=DATE(2024,12,25)</td>
+                                    <td class="formula-result">25/12/2024</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p class="text-sm text-gray-500">💡 Berguna untuk membuat tanggal dari data terpisah</p>
+                    </div>
+
+                    <!-- TODAY Function -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">TODAY - Tanggal Hari Ini</h4>
+                        <p class="text-gray-600 mb-4">Menampilkan tanggal hari ini secara otomatis</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <code class="text-blue-600 font-mono">=TODAY()</code>
+                        </div>
+                        <div class="bg-yellow-50 border-l-4 border-yellow-400 p-3 mb-4">
+                            <p class="text-sm font-semibold text-yellow-800">⌨️ Shortcut Keyboard:</p>
+                            <p class="text-sm text-yellow-700"><kbd class="bg-yellow-200 px-2 py-1 rounded">Ctrl + ;</kbd> (titik koma)</p>
+                        </div>
+                        <table class="excel-table w-full mb-4">
+                            <thead>
+                                <tr>
+                                    <th>A</th>
+                                    <th>B</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>=TODAY()</td>
+                                    <td class="formula-result">15/12/2024</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p class="text-sm text-gray-500">💡 Selalu update otomatis setiap hari</p>
+                    </div>
+
+                    <!-- DAY, MONTH, YEAR -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">DAY, MONTH, YEAR - Ekstrak Tanggal</h4>
+                        <p class="text-gray-600 mb-4">Mengambil bagian tertentu dari tanggal</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <code class="text-blue-600 font-mono">=DAY(tanggal)<br>=MONTH(tanggal)<br>=YEAR(tanggal)</code>
+                        </div>
+                        <table class="excel-table w-full mb-4">
+                            <thead>
+                                <tr>
+                                    <th>A</th>
+                                    <th>B</th>
+                                    <th>C</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>=DAY("25/12/2024")</td>
+                                    <td class="formula-result">25</td>
+                                    <td>Hari</td>
+                                </tr>
+                                <tr>
+                                    <td>=MONTH("25/12/2024")</td>
+                                    <td class="formula-result">12</td>
+                                    <td>Bulan</td>
+                                </tr>
+                                <tr>
+                                    <td>=YEAR("25/12/2024")</td>
+                                    <td class="formula-result">2024</td>
+                                    <td>Tahun</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p class="text-sm text-gray-500">💡 Perfect untuk analisis data berdasarkan periode</p>
+                    </div>
+
+                    <!-- TIME Function -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">TIME & NOW - Fungsi Waktu</h4>
+                        <p class="text-gray-600 mb-4">Membuat dan menampilkan waktu</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <code class="text-blue-600 font-mono">=TIME(jam, menit, detik)<br>=NOW()</code>
+                        </div>
+                        <div class="bg-yellow-50 border-l-4 border-yellow-400 p-3 mb-4">
+                            <p class="text-sm font-semibold text-yellow-800">⌨️ Shortcut Keyboard:</p>
+                            <p class="text-sm text-yellow-700">
+                                <kbd class="bg-yellow-200 px-2 py-1 rounded mr-2">Ctrl + Shift + ;</kbd> untuk NOW()<br>
+                                <kbd class="bg-yellow-200 px-2 py-1 rounded mr-2">Ctrl + ;</kbd> untuk TODAY()
+                            </p>
+                        </div>
+                        <table class="excel-table w-full mb-4">
+                            <thead>
+                                <tr>
+                                    <th>A</th>
+                                    <th>B</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>=TIME(14,30,0)</td>
+                                    <td class="formula-result">14:30:00</td>
+                                </tr>
+                                <tr>
+                                    <td>=NOW()</td>
+                                    <td class="formula-result">15/12/2024 14:30</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p class="text-sm text-gray-500">💡 NOW() menampilkan tanggal dan waktu saat ini</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kategori 2: Fungsi Lanjutan -->
+            <div class="mb-16">
+                <h3 class="text-2xl font-bold text-blue-600 mb-8 flex items-center">
+                    <span class="text-3xl mr-3">⚡</span>
+                    Fungsi Lanjutan
+                </h3>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+
+                    <!-- TEXT Function -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">TEXT - Format Teks Tanggal</h4>
+                        <p class="text-gray-600 mb-4">Mengubah tanggal menjadi teks dengan format yang diinginkan</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <code class="text-blue-600 font-mono">=TEXT(tanggal, "format")</code>
+                        </div>
+                        
+                        <!-- Format Codes Table -->
+                        <div class="mb-6">
+                            <h5 class="font-bold text-gray-700 mb-3">📋 Kode Format Tanggal:</h5>
+                            <table class="excel-table w-full mb-4">
+                                <thead>
+                                    <tr>
+                                        <th>Kode</th>
+                                        <th>Deskripsi</th>
+                                        <th>Contoh</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>dd</code></td>
+                                        <td>Tanggal 2 digit</td>
+                                        <td class="formula-result">05</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>dddd</code></td>
+                                        <td>Nama hari lengkap</td>
+                                        <td class="formula-result">Senin</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>mm</code></td>
+                                        <td>Bulan 2 digit</td>
+                                        <td class="formula-result">07</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>mmm</code></td>
+                                        <td>Singkatan bulan</td>
+                                        <td class="formula-result">Jul</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>mmmm</code></td>
+                                        <td>Nama bulan lengkap</td>
+                                        <td class="formula-result">Juli</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>yy</code></td>
+                                        <td>Tahun 2 digit</td>
+                                        <td class="formula-result">25</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>yyyy</code></td>
+                                        <td>Tahun 4 digit</td>
+                                        <td class="formula-result">2025</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Locale Examples -->
+                        <div class="mb-6">
+                            <h5 class="font-bold text-gray-700 mb-3">🌍 Format Lokal:</h5>
+                            <table class="excel-table w-full mb-4">
+                                <thead>
+                                    <tr>
+                                        <th>Formula</th>
+                                        <th>Hasil</th>
+                                        <th>Bahasa</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>=TEXT("15/12/2024","[$-id]dddd, dd mmmm yyyy")</td>
+                                        <td class="formula-result">Minggu, 15 Desember 2024</td>
+                                        <td>Indonesia</td>
+                                    </tr>
+                                    <tr>
+                                        <td>=TEXT("15/12/2024","[$-en]dddd, mmmm dd, yyyy")</td>
+                                        <td class="formula-result">Sunday, December 15, 2024</td>
+                                        <td>English</td>
+                                    </tr>
+                                    <tr>
+                                        <td>=TEXT("15/12/2024","[$-id]dd/mm/yyyy")</td>
+                                        <td class="formula-result">15/12/2024</td>
+                                        <td>Indonesia</td>
+                                    </tr>
+                                    <tr>
+                                        <td>=TEXT("15/12/2024","[$-en]mm/dd/yyyy")</td>
+                                        <td class="formula-result">12/15/2024</td>
+                                        <td>English</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Practical Examples -->
+                        <div class="mb-4">
+                            <h5 class="font-bold text-gray-700 mb-3">🎯 Contoh Praktis:</h5>
+                            <table class="excel-table w-full">
+                                <thead>
+                                    <tr>
+                                        <th>Formula</th>
+                                        <th>Hasil</th>
+                                        <th>Kegunaan</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>=TEXT(TODAY(),"[$-id]dddd")</td>
+                                        <td class="formula-result">Minggu</td>
+                                        <td>Nama hari ini</td>
+                                    </tr>
+                                    <tr>
+                                        <td>=TEXT(TODAY(),"[$-id]mmmm yyyy")</td>
+                                        <td class="formula-result">Desember 2024</td>
+                                        <td>Bulan tahun</td>
+                                    </tr>
+                                    <tr>
+                                        <td>=TEXT(TODAY(),"dd-mm-yy")</td>
+                                        <td class="formula-result">15-12-24</td>
+                                        <td>Format singkat</td>
+                                    </tr>
+                                    <tr>
+                                        <td>=TEXT(NOW(),"dd/mm/yyyy hh:mm")</td>
+                                        <td class="formula-result">15/12/2024 10:30</td>
+                                        <td>Tanggal + waktu</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <p class="text-sm text-gray-500">💡 Perfect untuk membuat laporan dengan format tanggal yang konsisten dan mudah dibaca</p>
+                    </div>
+                    
+                    <!-- DATEDIF -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">DATEDIF - Selisih Tanggal</h4>
+                        <p class="text-gray-600 mb-4">Menghitung selisih antara dua tanggal dengan berbagai unit perhitungan</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <code class="text-blue-600 font-mono">=DATEDIF(tanggal_awal, tanggal_akhir, "unit")</code>
+                        </div>
+                        
+                        <!-- Unit Explanation Table -->
+                        <div class="mb-6">
+                            <h5 class="font-bold text-gray-700 mb-3">📋 Unit Perhitungan DATEDIF:</h5>
+                            <table class="excel-table w-full mb-4">
+                                <thead>
+                                    <tr>
+                                        <th>Unit</th>
+                                        <th>Deskripsi</th>
+                                        <th>Contoh</th>
+                                        <th>Hasil</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>"Y"</strong></td>
+                                        <td>Tahun penuh</td>
+                                        <td>=DATEDIF("1/1/2020","31/12/2024","Y")</td>
+                                        <td class="formula-result">4</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>"M"</strong></td>
+                                        <td>Bulan penuh total</td>
+                                        <td>=DATEDIF("1/1/2020","1/3/2021","M")</td>
+                                        <td class="formula-result">14</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>"D"</strong></td>
+                                        <td>Hari total</td>
+                                        <td>=DATEDIF("1/1/2020","10/1/2020","D")</td>
+                                        <td class="formula-result">9</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>"MD"</strong></td>
+                                        <td>Selisih hari (abaikan bulan & tahun)</td>
+                                        <td>=DATEDIF("25/1/2020","5/2/2021","MD")</td>
+                                        <td class="formula-result">11</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>"YM"</strong></td>
+                                        <td>Selisih bulan (abaikan tahun)</td>
+                                        <td>=DATEDIF("15/1/2020","10/3/2025","YM")</td>
+                                        <td class="formula-result">2</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>"YD"</strong></td>
+                                        <td>Selisih hari (abaikan tahun)</td>
+                                        <td>=DATEDIF("1/1/2020","15/3/2025","YD")</td>
+                                        <td class="formula-result">73</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Detailed Explanations -->
+                        <div class="mb-6">
+                            <h5 class="font-bold text-gray-700 mb-3">🔍 Penjelasan Detail:</h5>
+                            <div class="space-y-3 text-sm">
+                                <div class="bg-blue-50 p-3 rounded-lg">
+                                    <p><strong>"Y" - Tahun Penuh:</strong> Menghitung jumlah tahun penuh. Dari 1 Jan 2020 ke 31 Des 2024 = 4 tahun penuh.</p>
+                                </div>
+                                <div class="bg-green-50 p-3 rounded-lg">
+                                    <p><strong>"M" - Bulan Total:</strong> Menghitung total bulan tanpa memperhatikan tahun. 1 Jan 2020 ke 1 Mar 2021 = 14 bulan.</p>
+                                </div>
+                                <div class="bg-yellow-50 p-3 rounded-lg">
+                                    <p><strong>"D" - Hari Total:</strong> Menghitung total hari antara dua tanggal. 1 Jan ke 10 Jan = 9 hari.</p>
+                                </div>
+                                <div class="bg-purple-50 p-3 rounded-lg">
+                                    <p><strong>"MD" - Hari (Abaikan Bulan/Tahun):</strong> Hanya bandingkan tanggal. 25 Jan vs 5 Feb = |5-25| = 20, tapi Excel menghitung dengan logik kalender = 11 hari.</p>
+                                </div>
+                                <div class="bg-pink-50 p-3 rounded-lg">
+                                    <p><strong>"YM" - Bulan (Abaikan Tahun):</strong> Hanya bandingkan bulan. Jan 2020 vs Mar 2025 = Mar-Jan = 2 bulan.</p>
+                                </div>
+                                <div class="bg-orange-50 p-3 rounded-lg">
+                                    <p><strong>"YD" - Hari (Abaikan Tahun):</strong> Seolah kedua tanggal di tahun yang sama. 1 Jan vs 15 Mar = 73 hari.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Practical Examples -->
+                        <div class="mb-4">
+                            <h5 class="font-bold text-gray-700 mb-3">🎯 Contoh Praktis Umur:</h5>
+                            <table class="excel-table w-full">
+                                <thead>
+                                    <tr>
+                                        <th>Formula</th>
+                                        <th>Hasil</th>
+                                        <th>Kegunaan</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>=DATEDIF("15/5/1990",TODAY(),"Y")</td>
+                                        <td class="formula-result">34</td>
+                                        <td>Umur dalam tahun</td>
+                                    </tr>
+                                    <tr>
+                                        <td>=DATEDIF("15/5/1990",TODAY(),"YM")</td>
+                                        <td class="formula-result">7</td>
+                                        <td>Sisa bulan setelah tahun penuh</td>
+                                    </tr>
+                                    <tr>
+                                        <td>=DATEDIF("15/5/1990",TODAY(),"MD")</td>
+                                        <td class="formula-result">0</td>
+                                        <td>Sisa hari setelah bulan penuh</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <p class="text-sm text-gray-500">💡 Sangat berguna untuk menghitung umur, masa kerja, dan durasi dengan format yang fleksibel</p>
+                    </div>
+
+                    <!-- YEARFRAC -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">YEARFRAC - Pecahan Tahun</h4>
+                        <p class="text-gray-600 mb-4">Menghitung selisih waktu dalam bentuk pecahan tahun dengan berbagai basis perhitungan</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <code class="text-blue-600 font-mono">=YEARFRAC(tanggal_awal, tanggal_akhir, [basis])</code>
+                        </div>
+                        
+                        <!-- Basis Calculation Table -->
+                        <div class="mb-6">
+                            <h5 class="font-bold text-gray-700 mb-3">📋 Basis Perhitungan:</h5>
+                            <table class="excel-table w-full mb-4">
+                                <thead>
+                                    <tr>
+                                        <th>Basis</th>
+                                        <th>Metode</th>
+                                        <th>Deskripsi</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>0</strong></td>
+                                        <td>30/360 US</td>
+                                        <td>30 hari per bulan, 360 hari per tahun (default)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>1</strong></td>
+                                        <td>Actual/Actual</td>
+                                        <td>Hari aktual/hari aktual dalam tahun</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>2</strong></td>
+                                        <td>Actual/360</td>
+                                        <td>Hari aktual/360 hari per tahun</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>3</strong></td>
+                                        <td>Actual/365</td>
+                                        <td>Hari aktual/365 hari per tahun</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>4</strong></td>
+                                        <td>30/360 European</td>
+                                        <td>30 hari per bulan, 360 hari per tahun (Eropa)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Practical Examples -->
+                        <div class="mb-4">
+                            <h5 class="font-bold text-gray-700 mb-3">🎯 Contoh Praktis:</h5>
+                            <table class="excel-table w-full mb-4">
+                                <thead>
+                                    <tr>
+                                        <th>Formula</th>
+                                        <th>Hasil</th>
+                                        <th>Kegunaan</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>=YEARFRAC("1/1/2024","31/12/2024",1)</td>
+                                        <td class="formula-result">1.0000</td>
+                                        <td>Tahun penuh (actual)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>=YEARFRAC("1/1/2024","30/6/2024",1)</td>
+                                        <td class="formula-result">0.4945</td>
+                                        <td>6 bulan (actual)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>=YEARFRAC("1/1/2024","30/6/2024",0)</td>
+                                        <td class="formula-result">0.5000</td>
+                                        <td>6 bulan (30/360)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>=YEARFRAC("15/1/2024","15/4/2024",1)</td>
+                                        <td class="formula-result">0.2459</td>
+                                        <td>3 bulan (actual)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Financial Applications -->
+                        <div class="mb-4">
+                            <h5 class="font-bold text-gray-700 mb-3">💰 Aplikasi Keuangan:</h5>
+                            <div class="bg-yellow-50 p-4 rounded-lg mb-4">
+                                <p class="text-sm font-semibold text-yellow-800 mb-2">Contoh Perhitungan Bunga:</p>
+                                <code class="text-blue-600 font-mono text-sm">
+                                    Bunga = Pokok × Rate × YEARFRAC(tgl_mulai, tgl_akhir, basis)<br>
+                                    Contoh: =100000 × 0.12 × YEARFRAC("1/1/2024","30/6/2024",1)<br>
+                                    Hasil: Rp 5.934.000 (bunga 6 bulan)
+                                </code>
+                            </div>
+                        </div>
+
+                        <!-- Comparison with DATEDIF -->
+                        <div class="mb-4">
+                            <h5 class="font-bold text-gray-700 mb-3">⚖️ Perbandingan dengan DATEDIF:</h5>
+                            <table class="excel-table w-full mb-4">
+                                <thead>
+                                    <tr>
+                                        <th>Fungsi</th>
+                                        <th>Hasil</th>
+                                        <th>Keterangan</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>=DATEDIF("1/1/2024","30/6/2024","Y")</td>
+                                        <td class="formula-result">0</td>
+                                        <td>Tahun bulat saja</td>
+                                    </tr>
+                                    <tr>
+                                        <td>=YEARFRAC("1/1/2024","30/6/2024",1)</td>
+                                        <td class="formula-result">0.4945</td>
+                                        <td>Pecahan tahun presisi</td>
+                                    </tr>
+                                    <tr>
+                                        <td>=DATEDIF("1/1/2024","31/12/2025","Y")</td>
+                                        <td class="formula-result">2</td>
+                                        <td>2 tahun bulat</td>
+                                    </tr>
+                                    <tr>
+                                        <td>=YEARFRAC("1/1/2024","31/12/2025",1)</td>
+                                        <td class="formula-result">2.0000</td>
+                                        <td>2 tahun presisi</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <p class="text-sm text-gray-500">💡 Perfect untuk perhitungan bunga, depresiasi, dan analisis keuangan yang membutuhkan presisi tinggi</p>
+                    </div>
+
+                    
+                    <!-- WORKDAY -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">WORKDAY - Hari Kerja</h4>
+                        <p class="text-gray-600 mb-4">Menghitung tanggal setelah sejumlah hari kerja (otomatis skip weekend dan hari libur)</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <code class="text-blue-600 font-mono">=WORKDAY(tanggal_mulai, jumlah_hari, [hari_libur])</code>
+                        </div>
+                        
+                        <!-- Basic Examples -->
+                        <div class="mb-6">
+                            <h5 class="font-bold text-gray-700 mb-3">📋 Contoh Dasar:</h5>
+                            <table class="excel-table w-full mb-4">
+                                <thead>
+                                    <tr>
+                                        <th>Formula</th>
+                                        <th>Hasil</th>
+                                        <th>Keterangan</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>=WORKDAY("1/12/2024",10)</td>
+                                        <td class="formula-result">15/12/2024</td>
+                                        <td>Tanpa hari libur khusus</td>
+                                    </tr>
+                                    <tr>
+                                        <td>=WORKDAY("1/12/2024",10,{"25/12/2024"})</td>
+                                        <td class="formula-result">16/12/2024</td>
+                                        <td>Skip Natal (25 Des)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>=WORKDAY("1/12/2024",-5)</td>
+                                        <td class="formula-result">24/11/2024</td>
+                                        <td>Mundur 5 hari kerja</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Holiday Management -->
+                        <div class="mb-6">
+                            <h5 class="font-bold text-gray-700 mb-3">🎄 Manajemen Hari Libur:</h5>
+                            <div class="bg-yellow-50 p-4 rounded-lg mb-4">
+                                <p class="text-sm font-semibold text-yellow-800 mb-2">Cara Menentukan Hari Libur:</p>
+                                <div class="text-sm text-yellow-700 space-y-2">
+                                    <p><strong>1. Array langsung:</strong> <code>=WORKDAY(start, days, {"25/12/2024","1/1/2025"})</code></p>
+                                    <p><strong>2. Range sel:</strong> <code>=WORKDAY(start, days, H1:H10)</code></p>
+                                    <p><strong>3. Named range:</strong> <code>=WORKDAY(start, days, HariLibur)</code></p>
+                                </div>
+                            </div>
+                            
+                            <table class="excel-table w-full mb-4">
+                                <thead>
+                                    <tr>
+                                        <th>Skenario</th>
+                                        <th>Formula</th>
+                                        <th>Hasil</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Libur Nasional Indonesia</td>
+                                        <td>=WORKDAY("20/12/2024",5,{"25/12/2024","1/1/2025"})</td>
+                                        <td class="formula-result">30/12/2024</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Libur Perusahaan</td>
+                                        <td>=WORKDAY("23/12/2024",3,{"24/12/2024","31/12/2024"})</td>
+                                        <td class="formula-result">2/1/2025</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Tanpa Libur Khusus</td>
+                                        <td>=WORKDAY("23/12/2024",3)</td>
+                                        <td class="formula-result">27/12/2024</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Practical Applications -->
+                        <div class="mb-4">
+                            <h5 class="font-bold text-gray-700 mb-3">🎯 Aplikasi Praktis:</h5>
+                            <div class="grid grid-cols-1 gap-3 text-sm">
+                                <div class="bg-blue-50 p-3 rounded-lg">
+                                    <p><strong>Deadline Proyek:</strong> <code>=WORKDAY(tgl_mulai, durasi_hari, hari_libur_nasional)</code></p>
+                                </div>
+                                <div class="bg-green-50 p-3 rounded-lg">
+                                    <p><strong>Jadwal Pembayaran:</strong> <code>=WORKDAY(tgl_invoice, 30, hari_libur_bank)</code></p>
+                                </div>
+                                <div class="bg-purple-50 p-3 rounded-lg">
+                                    <p><strong>Delivery Schedule:</strong> <code>=WORKDAY(tgl_order, lead_time, hari_libur_supplier)</code></p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <p class="text-sm text-gray-500">💡 Default weekend: Sabtu-Minggu. Untuk weekend custom, gunakan WORKDAY.INTL</p>
+                    </div>
+
+                    <!-- WORKDAY.INTL -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">WORKDAY.INTL - Hari Kerja Internasional</h4>
+                        <p class="text-gray-600 mb-4">Menghitung tanggal setelah sejumlah hari kerja dengan weekend custom dan hari libur</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <code class="text-blue-600 font-mono">=WORKDAY.INTL(tanggal_mulai, jumlah_hari, weekend, [hari_libur])</code>
+                        </div>
+                        
+                        <!-- Basic Examples -->
+                        <div class="mb-6">
+                            <h5 class="font-bold text-gray-700 mb-3">📋 Contoh Dasar:</h5>
+                            <table class="excel-table w-full mb-4">
+                                <thead>
+                                    <tr>
+                                        <th>Formula</th>
+                                        <th>Hasil</th>
+                                        <th>Weekend</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>=WORKDAY.INTL("1/12/2024",10,1)</td>
+                                        <td class="formula-result">15/12/2024</td>
+                                        <td>Sat-Sun</td>
+                                    </tr>
+                                    <tr>
+                                        <td>=WORKDAY.INTL("1/12/2024",10,7)</td>
+                                        <td class="formula-result">16/12/2024</td>
+                                        <td>Fri-Sat</td>
+                                    </tr>
+                                    <tr>
+                                        <td>=WORKDAY.INTL("1/12/2024",10,17)</td>
+                                        <td class="formula-result">14/12/2024</td>
+                                        <td>Sabtu saja</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Holiday Integration Examples -->
+                        <div class="mb-6">
+                            <h5 class="font-bold text-gray-700 mb-3">🎄 Integrasi dengan Hari Libur:</h5>
+                            <table class="excel-table w-full mb-4">
+                                <thead>
+                                    <tr>
+                                        <th>Skenario</th>
+                                        <th>Formula</th>
+                                        <th>Hasil</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Weekend Sabtu-Minggu + Natal</td>
+                                        <td>=WORKDAY.INTL("20/12/2024",5,1,{"25/12/2024"})</td>
+                                        <td class="formula-result">30/12/2024</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Weekend Jumat-Sabtu + Libur Nasional</td>
+                                        <td>=WORKDAY.INTL("20/12/2024",5,7,{"25/12/2024","1/1/2025"})</td>
+                                        <td class="formula-result">31/12/2024</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Sabtu Libur + Hari Raya</td>
+                                        <td>=WORKDAY.INTL("1/12/2024",10,17,{"25/12/2024","26/12/2024"})</td>
+                                        <td class="formula-result">18/12/2024</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Custom Weekend + Multiple Holidays</td>
+                                        <td>=WORKDAY.INTL("15/12/2024",7,"0000011",{"25/12/2024","1/1/2025"})</td>
+                                        <td class="formula-result">27/12/2024</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- Weekend Codes -->
+                        <div class="mb-6">
+                            <h5 class="font-bold text-gray-700 mb-3">📋 Kode Weekend (2 Hari Libur):</h5>
+                            <div class="grid grid-cols-2 gap-2 text-sm mb-4">
+                                <div class="bg-blue-50 p-2 rounded">Kode 1 → Sabtu & Minggu</div>
+                                <div class="bg-blue-50 p-2 rounded">Kode 2 → Minggu & Senin</div>
+                                <div class="bg-blue-50 p-2 rounded">Kode 3 → Senin & Selasa</div>
+                                <div class="bg-blue-50 p-2 rounded">Kode 4 → Selasa & Rabu</div>
+                                <div class="bg-blue-50 p-2 rounded">Kode 5 → Rabu & Kamis</div>
+                                <div class="bg-blue-50 p-2 rounded">Kode 6 → Kamis & Jumat</div>
+                                <div class="bg-blue-50 p-2 rounded">Kode 7 → Jumat & Sabtu</div>
+                            </div>
+                            
+                            <h5 class="font-bold text-gray-700 mb-3">📋 Kode Hari Libur Tunggal (1 Hari):</h5>
+                            <div class="grid grid-cols-2 gap-2 text-sm mb-4">
+                                <div class="bg-green-50 p-2 rounded">Kode 11 → Minggu</div>
+                                <div class="bg-green-50 p-2 rounded">Kode 12 → Senin</div>
+                                <div class="bg-green-50 p-2 rounded">Kode 13 → Selasa</div>
+                                <div class="bg-green-50 p-2 rounded">Kode 14 → Rabu</div>
+                                <div class="bg-green-50 p-2 rounded">Kode 15 → Kamis</div>
+                                <div class="bg-green-50 p-2 rounded">Kode 16 → Jumat</div>
+                                <div class="bg-green-50 p-2 rounded">Kode 17 → Sabtu</div>
+                            </div>
+                            
+                            <h5 class="font-bold text-gray-700 mb-3">📋 Custom String Pattern:</h5>
+                            <div class="bg-yellow-50 p-3 rounded text-sm mb-4">
+                                <p class="mb-2"><strong>Format:</strong> "1234567" (7 karakter untuk Sen-Min)</p>
+                                <p class="mb-2"><strong>0</strong> = Hari kerja, <strong>1</strong> = Hari libur</p>
+                                <p><strong>Contoh:</strong> "0000011" = Sabtu-Minggu libur</p>
+                                <p><strong>Contoh:</strong> "0000001" = Minggu saja libur</p>
+                            </div>
+                        </div>
+
+                        <!-- Global Business Applications -->
+                        <div class="mb-6">
+                            <h5 class="font-bold text-gray-700 mb-3">🌍 Aplikasi Bisnis Global:</h5>
+                            <div class="grid grid-cols-1 gap-3 text-sm">
+                                <div class="bg-blue-50 p-3 rounded-lg">
+                                    <p><strong>Timur Tengah (Jumat-Sabtu):</strong> <code>=WORKDAY.INTL(start, days, 7, hari_libur_islam)</code></p>
+                                </div>
+                                <div class="bg-green-50 p-3 rounded-lg">
+                                    <p><strong>Israel (Jumat-Sabtu + Sabbath):</strong> <code>=WORKDAY.INTL(start, days, 7, hari_raya_yahudi)</code></p>
+                                </div>
+                                <div class="bg-purple-50 p-3 rounded-lg">
+                                    <p><strong>Perusahaan 6 Hari Kerja:</strong> <code>=WORKDAY.INTL(start, days, 17, hari_libur_nasional)</code></p>
+                                </div>
+                                <div class="bg-orange-50 p-3 rounded-lg">
+                                    <p><strong>Shift Khusus (Selasa-Rabu libur):</strong> <code>=WORKDAY.INTL(start, days, 4, hari_libur_khusus)</code></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Holiday Management Tips -->
+                        <div class="mb-4">
+                            <h5 class="font-bold text-gray-700 mb-3">💡 Tips Manajemen Hari Libur:</h5>
+                            <div class="bg-yellow-50 p-4 rounded-lg">
+                                <div class="text-sm text-yellow-700 space-y-2">
+                                    <p><strong>1. Buat Master List:</strong> Simpan semua hari libur dalam range terpisah (misal: HolidayList)</p>
+                                    <p><strong>2. Update Tahunan:</strong> Buat template hari libur yang mudah diupdate setiap tahun</p>
+                                    <p><strong>3. Regional Differences:</strong> Pisahkan hari libur per negara/region untuk perusahaan multinasional</p>
+                                    <p><strong>4. Kombinasi Fleksibel:</strong> Gabungkan weekend custom dengan hari libur spesifik sesuai kebutuhan</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <p class="text-sm text-gray-500">💡 Fleksibilitas maksimal untuk berbagai kebutuhan bisnis global dengan manajemen hari libur yang komprehensif</p>
+                    </div>
+
+                    <!-- EDATE & EOMONTH -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">EDATE & EOMONTH - Manipulasi Bulan</h4>
+                        <p class="text-gray-600 mb-4">Menambah/kurangi bulan dan mencari akhir bulan dengan presisi</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <code class="text-blue-600 font-mono">=EDATE(tanggal, bulan)<br>=EOMONTH(tanggal, bulan)</code>
+                        </div>
+                        
+                        <!-- Basic Examples -->
+                        <div class="mb-6">
+                            <h5 class="font-bold text-gray-700 mb-3">📋 Contoh Dasar:</h5>
+                            <table class="excel-table w-full mb-4">
+                                <thead>
+                                    <tr>
+                                        <th>Formula</th>
+                                        <th>Hasil</th>
+                                        <th>Keterangan</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>=EDATE("15/12/2024",3)</td>
+                                        <td class="formula-result">15/03/2025</td>
+                                        <td>Tambah 3 bulan</td>
+                                    </tr>
+                                    <tr>
+                                        <td>=EDATE("31/01/2024",1)</td>
+                                        <td class="formula-result">29/02/2024</td>
+                                        <td>Auto-adjust tanggal</td>
+                                    </tr>
+                                    <tr>
+                                        <td>=EOMONTH("15/12/2024",0)</td>
+                                        <td class="formula-result">31/12/2024</td>
+                                        <td>Akhir bulan ini</td>
+                                    </tr>
+                                    <tr>
+                                        <td>=EOMONTH("15/12/2024",-1)</td>
+                                        <td class="formula-result">30/11/2024</td>
+                                        <td>Akhir bulan lalu</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Practical Applications -->
+                        <div class="mb-6">
+                            <h5 class="font-bold text-gray-700 mb-3">🎯 Aplikasi Praktis:</h5>
+                            
+                            <!-- Payment Scheduling -->
+                            <div class="mb-4">
+                                <h6 class="font-semibold text-gray-600 mb-2">💳 Jadwal Pembayaran:</h6>
+                                <table class="excel-table w-full mb-3">
+                                    <thead>
+                                        <tr>
+                                            <th>Skenario</th>
+                                            <th>Formula</th>
+                                            <th>Hasil</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Cicilan Bulanan</td>
+                                            <td>=EDATE(tgl_mulai,1)</td>
+                                            <td class="formula-result">15/01/2025</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Cicilan Triwulan</td>
+                                            <td>=EDATE(tgl_mulai,3)</td>
+                                            <td class="formula-result">15/03/2025</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Jatuh Tempo Akhir Bulan</td>
+                                            <td>=EOMONTH(tgl_invoice,1)</td>
+                                            <td class="formula-result">31/01/2025</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Financial Reporting -->
+                            <div class="mb-4">
+                                <h6 class="font-semibold text-gray-600 mb-2">📊 Pelaporan Keuangan:</h6>
+                                <table class="excel-table w-full mb-3">
+                                    <thead>
+                                        <tr>
+                                            <th>Kebutuhan</th>
+                                            <th>Formula</th>
+                                            <th>Hasil</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Awal Bulan Laporan</td>
+                                            <td>=EOMONTH(TODAY(),-1)+1</td>
+                                            <td class="formula-result">01/12/2024</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Deadline Submit</td>
+                                            <td>=EOMONTH(TODAY(),0)+10</td>
+                                            <td class="formula-result">10/01/2025</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Closing Date</td>
+                                            <td>=EOMONTH(TODAY(),0)</td>
+                                            <td class="formula-result">31/12/2024</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Real World Case Study -->
+                        <div class="mb-4">
+                            <h5 class="font-bold text-gray-700 mb-3">💼 Studi Kasus: SaaS Company</h5>
+                            <div class="bg-blue-50 p-4 rounded-lg">
+                                <p class="text-sm font-semibold text-blue-800 mb-2">Skenario: Manajemen Subscription Pelanggan</p>
+                                <div class="text-sm text-blue-700 space-y-1">
+                                    <p><strong>Trial Start:</strong> 15/12/2024</p>
+                                    <p><strong>Trial End:</strong> <code>=start_date+14</code> → 29/12/2024</p>
+                                    <p><strong>First Billing:</strong> <code>=trial_end+1</code> → 30/12/2024</p>
+                                    <p><strong>Monthly Billing:</strong> <code>=EDATE(first_billing,1)</code> → 30/01/2025</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <p class="text-sm text-gray-500">💡 Perfect untuk automasi jadwal pembayaran, pelaporan berkala, dan manajemen subscription</p>
+                    </div>
+
+                    <!-- NETWORKDAYS -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">NETWORKDAYS - Hitung Hari Kerja</h4>
+                        <p class="text-gray-600 mb-4">Menghitung jumlah hari kerja antara dua tanggal (otomatis skip weekend dan hari libur)</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <code class="text-blue-600 font-mono">=NETWORKDAYS(tanggal_awal, tanggal_akhir, [hari_libur])</code>
+                        </div>
+                        
+                        <!-- Basic Examples -->
+                        <div class="mb-6">
+                            <h5 class="font-bold text-gray-700 mb-3">📋 Contoh Dasar:</h5>
+                            <table class="excel-table w-full mb-4">
+                                <thead>
+                                    <tr>
+                                        <th>Formula</th>
+                                        <th>Hasil</th>
+                                        <th>Keterangan</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>=NETWORKDAYS("1/12/2024","31/12/2024")</td>
+                                        <td class="formula-result">22</td>
+                                        <td>Tanpa hari libur khusus</td>
+                                    </tr>
+                                    <tr>
+                                        <td>=NETWORKDAYS("1/12/2024","31/12/2024",{"25/12/2024"})</td>
+                                        <td class="formula-result">21</td>
+                                        <td>Dikurangi Natal (25 Des)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>=NETWORKDAYS("1/12/2024","31/12/2024",{"25/12/2024","1/1/2025"})</td>
+                                        <td class="formula-result">21</td>
+                                        <td>Multiple holidays</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Practical Applications -->
+                        <div class="mb-4">
+                            <h5 class="font-bold text-gray-700 mb-3">🎯 Aplikasi Praktis:</h5>
+                            <div class="grid grid-cols-1 gap-3 text-sm">
+                                <div class="bg-blue-50 p-3 rounded-lg">
+                                    <p><strong>Payroll:</strong> <code>=NETWORKDAYS(awal_bulan, akhir_bulan, hari_libur_nasional) × gaji_harian</code></p>
+                                </div>
+                                <div class="bg-green-50 p-3 rounded-lg">
+                                    <p><strong>Project Duration:</strong> <code>=NETWORKDAYS(start_date, end_date, company_holidays)</code></p>
+                                </div>
+                                <div class="bg-purple-50 p-3 rounded-lg">
+                                    <p><strong>SLA Calculation:</strong> <code>=NETWORKDAYS(ticket_created, ticket_resolved, public_holidays)</code></p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <p class="text-sm text-gray-500">💡 Perfect untuk menghitung hari kerja efektif dengan mempertimbangkan hari libur nasional/perusahaan</p>
+                    </div>
+
+                    <!-- NETWORKDAYS.INTL -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">NETWORKDAYS.INTL - Hari Kerja Internasional</h4>
+                        <p class="text-gray-600 mb-4">Menghitung hari kerja dengan pengaturan weekend yang fleksibel</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <code class="text-blue-600 font-mono">=NETWORKDAYS.INTL(awal, akhir, weekend)</code>
+                        </div>
+                        <table class="excel-table w-full mb-4">
+                            <thead>
+                                <tr>
+                                    <th>Formula</th>
+                                    <th>Hasil</th>
+                                    <th>Weekend</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>=NETWORKDAYS.INTL("1/12/2024","31/12/2024",1)</td>
+                                    <td class="formula-result">22</td>
+                                    <td>Sat-Sun</td>
+                                </tr>
+                                <tr>
+                                    <td>=NETWORKDAYS.INTL("1/12/2024","31/12/2024",7)</td>
+                                    <td class="formula-result">21</td>
+                                    <td>Fri-Sat</td>
+                                </tr>
+                                <tr>
+                                    <td>=NETWORKDAYS.INTL("1/12/2024","31/12/2024",17)</td>
+                                    <td class="formula-result">26</td>
+                                    <td>Sabtu saja</td>
+                                </tr>
+                                <tr>
+                                    <td>=NETWORKDAYS.INTL("1/12/2024","31/12/2024","0000011")</td>
+                                    <td class="formula-result">21</td>
+                                    <td>Custom String</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        
+                        <!-- Tabel Kode Weekend -->
+                        <div class="mt-6">
+                            <h5 class="font-bold text-gray-700 mb-3">📋 Kode Weekend (2 Hari Libur):</h5>
+                            <div class="grid grid-cols-2 gap-2 text-sm mb-4">
+                                <div class="bg-blue-50 p-2 rounded">Kode 1 → Sabtu & Minggu</div>
+                                <div class="bg-blue-50 p-2 rounded">Kode 2 → Minggu & Senin</div>
+                                <div class="bg-blue-50 p-2 rounded">Kode 3 → Senin & Selasa</div>
+                                <div class="bg-blue-50 p-2 rounded">Kode 4 → Selasa & Rabu</div>
+                                <div class="bg-blue-50 p-2 rounded">Kode 5 → Rabu & Kamis</div>
+                                <div class="bg-blue-50 p-2 rounded">Kode 6 → Kamis & Jumat</div>
+                                <div class="bg-blue-50 p-2 rounded">Kode 7 → Jumat & Sabtu</div>
+                            </div>
+                            
+                            <h5 class="font-bold text-gray-700 mb-3">📋 Kode Hari Libur Tunggal (1 Hari):</h5>
+                            <div class="grid grid-cols-2 gap-2 text-sm mb-4">
+                                <div class="bg-green-50 p-2 rounded">Kode 11 → Minggu</div>
+                                <div class="bg-green-50 p-2 rounded">Kode 12 → Senin</div>
+                                <div class="bg-green-50 p-2 rounded">Kode 13 → Selasa</div>
+                                <div class="bg-green-50 p-2 rounded">Kode 14 → Rabu</div>
+                                <div class="bg-green-50 p-2 rounded">Kode 15 → Kamis</div>
+                                <div class="bg-green-50 p-2 rounded">Kode 16 → Jumat</div>
+                                <div class="bg-green-50 p-2 rounded">Kode 17 → Sabtu</div>
+                            </div>
+                            
+                            <h5 class="font-bold text-gray-700 mb-3">📋 Custom String Pattern:</h5>
+                            <div class="bg-yellow-50 p-3 rounded text-sm">
+                                <p class="mb-2"><strong>Format:</strong> "1234567" (7 karakter untuk Sen-Min)</p>
+                                <p class="mb-2"><strong>0</strong> = Hari kerja, <strong>1</strong> = Hari libur</p>
+                                <p><strong>Contoh:</strong> "0000011" = Sabtu-Minggu libur</p>
+                            </div>
+                        </div>
+                        
+                        <p class="text-sm text-gray-500 mt-4">💡 Fleksibilitas maksimal untuk berbagai kebutuhan bisnis global</p>
+                    </div>
+
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latihan Interaktif -->
+    <section id="latihan" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">🎯 Latihan Interaktif</h2>
+                <p class="text-xl text-gray-600">Uji pemahaman Anda dengan kuis singkat!</p>
+            </div>
+
+            <div id="quiz-container" class="bg-gray-50 rounded-xl p-8">
+                <div id="current-question" class="quiz-question">
+                    <!-- Questions will be dynamically loaded here -->
+                </div>
+
+                <div id="quiz-result" class="text-center hidden">
+                    <div class="text-6xl mb-4">🎉</div>
+                    <h3 class="text-2xl font-bold text-green-600 mb-4">Selamat! Anda telah menyelesaikan kuis!</h3>
+                    <p class="text-gray-600 mb-6">Skor Anda: <span id="final-score" class="font-bold text-green-600"></span></p>
+                    <button onclick="restartQuiz()" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-6 rounded-lg transition-colors">
+                        Ulangi Kuis
+                    </button>
+                </div>
+
+                <div id="quiz-navigation" class="flex justify-between mt-8">
+                    <button id="prev-btn" onclick="previousQuestion()" class="bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-6 rounded-lg transition-colors hidden">
+                        ← Sebelumnya
+                    </button>
+                    <div id="question-counter" class="flex items-center text-gray-600 font-semibold">
+                        Pertanyaan <span id="current-num">1</span> dari <span id="total-num">5</span>
+                    </div>
+                    <button id="next-btn" onclick="nextQuestion()" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-6 rounded-lg transition-colors ml-auto hidden">
+                        Selanjutnya →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Aplikasi Dunia Kerja -->
+    <section id="aplikasi-kerja" class="py-20 bg-blue-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">🏢 Aplikasi di Dunia Kerja</h2>
+                <p class="text-xl text-gray-600">Bagaimana fungsi tanggal & waktu Excel membantu pekerjaan sehari-hari</p>
+            </div>
+
+            <!-- Departemen HR -->
+            <div class="mb-16">
+                <h3 class="text-2xl font-bold text-blue-600 mb-8 flex items-center">
+                    <span class="text-3xl mr-3">👥</span>
+                    Human Resources (HR)
+                </h3>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">📊 Sistem Penggajian</h4>
+                        <p class="text-gray-600 mb-4">Menghitung gaji berdasarkan hari kerja efektif dan lembur</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <p class="text-sm font-semibold mb-2">Contoh Implementasi:</p>
+                            <code class="text-blue-600 font-mono text-sm">
+                                Hari Kerja: =NETWORKDAYS(A2,B2)<br>
+                                Gaji Pokok: =C2*NETWORKDAYS(A2,B2)<br>
+                                Lembur Weekend: =NETWORKDAYS.INTL(A2,B2,17)*D2
+                            </code>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded border-l-4 border-green-400">
+                            <p class="text-sm text-green-700"><strong>Manfaat:</strong> Otomatis menghitung gaji tanpa error manual, menghemat waktu HR hingga 80%</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">🎂 Manajemen Karyawan</h4>
+                        <p class="text-gray-600 mb-4">Tracking ulang tahun, masa kerja, dan kontrak karyawan</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <p class="text-sm font-semibold mb-2">Contoh Implementasi:</p>
+                            <code class="text-blue-600 font-mono text-sm">
+                                Umur: =DATEDIF(tgl_lahir,TODAY(),"Y")<br>
+                                Masa Kerja: =DATEDIF(tgl_masuk,TODAY(),"Y")&" tahun "<br>
+                                Kontrak Habis: =EDATE(tgl_kontrak,24)
+                            </code>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded border-l-4 border-green-400">
+                            <p class="text-sm text-green-700"><strong>Manfaat:</strong> Alert otomatis untuk renewal kontrak, reminder ulang tahun karyawan</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">📅 Jadwal Cuti & Libur</h4>
+                        <p class="text-gray-600 mb-4">Mengelola cuti karyawan dan hari libur nasional</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <p class="text-sm font-semibold mb-2">Contoh Implementasi:</p>
+                            <code class="text-blue-600 font-mono text-sm">
+                                Sisa Cuti: =12-SUMPRODUCT(NETWORKDAYS(cuti_mulai,cuti_selesai))<br>
+                                Kembali Kerja: =WORKDAY(cuti_selesai,1,hari_libur)<br>
+                                Hari Kerja Efektif: =NETWORKDAYS(jan,des,hari_libur)
+                            </code>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded border-l-4 border-green-400">
+                            <p class="text-sm text-green-700"><strong>Manfaat:</strong> Tracking cuti real-time, mencegah over-booking cuti tim</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">📈 Laporan Absensi</h4>
+                        <p class="text-gray-600 mb-4">Analisis kehadiran dan keterlambatan karyawan</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <p class="text-sm font-semibold mb-2">Contoh Implementasi:</p>
+                            <code class="text-blue-600 font-mono text-sm">
+                                Terlambat: =IF(jam_masuk>TIME(8,0,0),"Terlambat","Tepat Waktu")<br>
+                                Durasi Terlambat: =jam_masuk-TIME(8,0,0)<br>
+                                Kehadiran %: =hadir/NETWORKDAYS(awal_bulan,akhir_bulan)*100
+                            </code>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded border-l-4 border-green-400">
+                            <p class="text-sm text-green-700"><strong>Manfaat:</strong> Dashboard kehadiran real-time, identifikasi pola keterlambatan</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Departemen Finance -->
+            <div class="mb-16">
+                <h3 class="text-2xl font-bold text-green-600 mb-8 flex items-center">
+                    <span class="text-3xl mr-3">💰</span>
+                    Finance & Accounting
+                </h3>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">📊 Laporan Keuangan Berkala</h4>
+                        <p class="text-gray-600 mb-4">Otomasi laporan bulanan, triwulan, dan tahunan</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <p class="text-sm font-semibold mb-2">Contoh Implementasi:</p>
+                            <code class="text-blue-600 font-mono text-sm">
+                                Periode: =TEXT(EOMONTH(TODAY(),-1),"mmmm yyyy")<br>
+                                Triwulan: ="Q"&ROUNDUP(MONTH(TODAY())/3,0)<br>
+                                Deadline Lapor: =WORKDAY(EOMONTH(TODAY(),0),10)
+                            </code>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded border-l-4 border-green-400">
+                            <p class="text-sm text-green-700"><strong>Manfaat:</strong> Laporan otomatis tepat waktu, tidak ada lagi deadline terlewat</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">💳 Manajemen Piutang</h4>
+                        <p class="text-gray-600 mb-4">Tracking jatuh tempo pembayaran dan aging analysis</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <p class="text-sm font-semibold mb-2">Contoh Implementasi:</p>
+                            <code class="text-blue-600 font-mono text-sm">
+                                Jatuh Tempo: =EDATE(tgl_invoice,1)<br>
+                                Overdue: =TODAY()-jatuh_tempo<br>
+                                Status: =IF(TODAY()>jatuh_tempo,"OVERDUE","NORMAL")
+                            </code>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded border-l-4 border-green-400">
+                            <p class="text-sm text-green-700"><strong>Manfaat:</strong> Alert otomatis piutang jatuh tempo, meningkatkan cash flow</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">📈 Budget Planning</h4>
+                        <p class="text-gray-600 mb-4">Perencanaan anggaran berdasarkan periode waktu</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <p class="text-sm font-semibold mb-2">Contoh Implementasi:</p>
+                            <code class="text-blue-600 font-mono text-sm">
+                                Budget Bulanan: =budget_tahunan/12<br>
+                                Sisa Periode: =DATEDIF(TODAY(),EOMONTH(TODAY(),0),"D")<br>
+                                Proyeksi: =actual_spending/hari_berjalan*hari_total
+                            </code>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded border-l-4 border-green-400">
+                            <p class="text-sm text-green-700"><strong>Manfaat:</strong> Kontrol budget real-time, proyeksi pengeluaran akurat</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">🏦 Rekonsiliasi Bank</h4>
+                        <p class="text-gray-600 mb-4">Matching transaksi berdasarkan tanggal dan periode</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <p class="text-sm font-semibold mb-2">Contoh Implementasi:</p>
+                            <code class="text-blue-600 font-mono text-sm">
+                                Periode: =TEXT(tgl_transaksi,"yyyy-mm")<br>
+                                Selisih Hari: =ABS(tgl_bank-tgl_buku)<br>
+                                Match: =IF(selisih_hari<=2,"MATCH","REVIEW")
+                            </code>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded border-l-4 border-green-400">
+                            <p class="text-sm text-green-700"><strong>Manfaat:</strong> Rekonsiliasi otomatis, deteksi discrepancy lebih cepat</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Departemen Operations -->
+            <div class="mb-16">
+                <h3 class="text-2xl font-bold text-purple-600 mb-8 flex items-center">
+                    <span class="text-3xl mr-3">⚙️</span>
+                    Operations & Project Management
+                </h3>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">📋 Project Timeline</h4>
+                        <p class="text-gray-600 mb-4">Manajemen jadwal proyek dan milestone tracking</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <p class="text-sm font-semibold mb-2">Contoh Implementasi:</p>
+                            <code class="text-blue-600 font-mono text-sm">
+                                Deadline: =WORKDAY(start_date,duration_days)<br>
+                                Progress: =DATEDIF(start_date,TODAY(),"D")/duration_days<br>
+                                Status: =IF(TODAY()>deadline,"DELAY","ON TRACK")
+                            </code>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded border-l-4 border-green-400">
+                            <p class="text-sm text-green-700"><strong>Manfaat:</strong> Monitoring proyek real-time, early warning system untuk delay</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">🚚 Supply Chain Management</h4>
+                        <p class="text-gray-600 mb-4">Tracking delivery, inventory, dan supplier performance</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <p class="text-sm font-semibold mb-2">Contoh Implementasi:</p>
+                            <code class="text-blue-600 font-mono text-sm">
+                                Lead Time: =NETWORKDAYS(order_date,delivery_date)<br>
+                                Reorder Point: =WORKDAY(TODAY(),lead_time_days)<br>
+                                Supplier Rating: =IF(delivery_date<=promised_date,"GOOD","POOR")
+                            </code>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded border-l-4 border-green-400">
+                            <p class="text-sm text-green-700"><strong>Manfaat:</strong> Optimasi inventory, evaluasi supplier otomatis</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">🔧 Maintenance Schedule</h4>
+                        <p class="text-gray-600 mb-4">Jadwal perawatan equipment dan asset management</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <p class="text-sm font-semibold mb-2">Contoh Implementasi:</p>
+                            <code class="text-blue-600 font-mono text-sm">
+                                Next Service: =EDATE(last_service,service_interval)<br>
+                                Days Until: =next_service-TODAY()<br>
+                                Alert: =IF(days_until<=7,"URGENT","NORMAL")
+                            </code>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded border-l-4 border-green-400">
+                            <p class="text-sm text-green-700"><strong>Manfaat:</strong> Preventive maintenance otomatis, mengurangi downtime</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">📊 Performance Dashboard</h4>
+                        <p class="text-gray-600 mb-4">KPI tracking dan operational metrics</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <p class="text-sm font-semibold mb-2">Contoh Implementasi:</p>
+                            <code class="text-blue-600 font-mono text-sm">
+                                MTD Performance: =SUMIFS(data,date_col,">="&DATE(YEAR(TODAY()),MONTH(TODAY()),1))<br>
+                                YTD Growth: =current_ytd/previous_ytd-1<br>
+                                Trend: =TEXT(TODAY(),"mmmm")&" vs "&TEXT(EDATE(TODAY(),-1),"mmmm")
+                            </code>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded border-l-4 border-green-400">
+                            <p class="text-sm text-green-700"><strong>Manfaat:</strong> Dashboard otomatis update, insight bisnis real-time</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Departemen Sales & Marketing -->
+            <div class="mb-16">
+                <h3 class="text-2xl font-bold text-red-600 mb-8 flex items-center">
+                    <span class="text-3xl mr-3">📈</span>
+                    Sales & Marketing
+                </h3>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">🎯 Sales Target Tracking</h4>
+                        <p class="text-gray-600 mb-4">Monitoring pencapaian target penjualan berkala</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <p class="text-sm font-semibold mb-2">Contoh Implementasi:</p>
+                            <code class="text-blue-600 font-mono text-sm">
+                                Days Left: =EOMONTH(TODAY(),0)-TODAY()<br>
+                                Daily Target: =(monthly_target-achieved)/days_left<br>
+                                Projection: =achieved/DAY(TODAY())*DAY(EOMONTH(TODAY(),0))
+                            </code>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded border-l-4 border-green-400">
+                            <p class="text-sm text-green-700"><strong>Manfaat:</strong> Target tracking real-time, adjustment strategy tepat waktu</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">📅 Campaign Management</h4>
+                        <p class="text-gray-600 mb-4">Perencanaan dan evaluasi campaign marketing</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <p class="text-sm font-semibold mb-2">Contoh Implementasi:</p>
+                            <code class="text-blue-600 font-mono text-sm">
+                                Campaign Duration: =DATEDIF(start_date,end_date,"D")<br>
+                                Days Running: =TODAY()-start_date<br>
+                                ROI Period: =TEXT(start_date,"mmm")&"-"&TEXT(end_date,"mmm")
+                            </code>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded border-l-4 border-green-400">
+                            <p class="text-sm text-green-700"><strong>Manfaat:</strong> Optimasi timing campaign, evaluasi ROI per periode</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">🤝 Customer Lifecycle</h4>
+                        <p class="text-gray-600 mb-4">Analisis customer retention dan churn prediction</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <p class="text-sm font-semibold mb-2">Contoh Implementasi:</p>
+                            <code class="text-blue-600 font-mono text-sm">
+                                Customer Age: =DATEDIF(first_purchase,TODAY(),"M")<br>
+                                Last Activity: =TODAY()-last_purchase<br>
+                                Churn Risk: =IF(last_activity>90,"HIGH","LOW")
+                            </code>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded border-l-4 border-green-400">
+                            <p class="text-sm text-green-700"><strong>Manfaat:</strong> Early warning churn, strategi retention yang tepat sasaran</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">📊 Seasonal Analysis</h4>
+                        <p class="text-gray-600 mb-4">Analisis pola penjualan berdasarkan musim dan periode</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <p class="text-sm font-semibold mb-2">Contoh Implementasi:</p>
+                            <code class="text-blue-600 font-mono text-sm">
+                                Season: =CHOOSE(ROUNDUP(MONTH(TODAY())/3,0),"Q1","Q2","Q3","Q4")<br>
+                                YoY Growth: =(this_year_sales/last_year_sales-1)*100<br>
+                                Peak Season: =IF(MONTH(TODAY()) IN {11,12},"HIGH","NORMAL")
+                            </code>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded border-l-4 border-green-400">
+                            <p class="text-sm text-green-700"><strong>Manfaat:</strong> Prediksi demand akurat, inventory planning optimal</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </section>
+
+
+
+
+
+
+
+
+
+    <script>
+        // Quiz Questions Database
+        const questionBank = [
+            {
+                question: "Fungsi apa yang digunakan untuk mendapatkan tanggal hari ini?",
+                options: ["=DATE()", "=TODAY()", "=NOW()", "=CURRENT()"],
+                correct: 1,
+                explanation: "=TODAY() menampilkan tanggal hari ini tanpa waktu. =NOW() menampilkan tanggal dan waktu saat ini."
+            },
+            {
+                question: "Untuk menghitung selisih hari antara dua tanggal, fungsi yang tepat adalah?",
+                options: ["=DAYS()", "=DATEDIF(tanggal1, tanggal2, \"D\")", "=SUBTRACT()", "=DIFF()"],
+                correct: 1,
+                explanation: "=DATEDIF() dengan parameter \"D\" menghitung selisih dalam hari. \"M\" untuk bulan, \"Y\" untuk tahun."
+            },
+            {
+                question: "Untuk menghitung hari kerja di negara dengan weekend Jumat-Sabtu, kode weekend yang tepat adalah?",
+                options: ["=WORKDAY.INTL(mulai, hari, 1)", "=WORKDAY.INTL(mulai, hari, 7)", "=WORKDAY.INTL(mulai, hari, 2)", "=WORKDAY.INTL(mulai, hari, 5)"],
+                correct: 1,
+                explanation: "Kode 7 untuk weekend Jumat-Sabtu. Kode 1 untuk Sabtu-Minggu (default), kode 2 untuk Minggu-Senin."
+            },
+            {
+                question: "Fungsi apa yang digunakan untuk mendapatkan tanggal akhir bulan?",
+                options: ["=ENDMONTH()", "=EOMONTH(tanggal, 0)", "=LASTDAY()", "=MONTHEND()"],
+                correct: 1,
+                explanation: "=EOMONTH(tanggal, 0) memberikan tanggal terakhir dari bulan yang sama. Angka 0 berarti bulan saat ini."
+            },
+            {
+                question: "Untuk menghitung umur seseorang dalam tahun, formula yang benar adalah?",
+                options: ["=YEAR(TODAY())-YEAR(tgl_lahir)", "=DATEDIF(tgl_lahir, TODAY(), \"Y\")", "=AGE(tgl_lahir)", "=YEARS(tgl_lahir, TODAY())"],
+                correct: 1,
+                explanation: "=DATEDIF(tgl_lahir, TODAY(), \"Y\") menghitung umur dengan tepat, termasuk mempertimbangkan bulan dan hari."
+            },
+            {
+                question: "Fungsi =NETWORKDAYS() digunakan untuk?",
+                options: ["Menghitung hari dalam seminggu", "Menghitung hari kerja antara dua tanggal", "Menghitung hari libur", "Menghitung weekend"],
+                correct: 1,
+                explanation: "=NETWORKDAYS() menghitung jumlah hari kerja (tidak termasuk weekend) antara dua tanggal."
+            },
+            {
+                question: "Untuk membuat tanggal dari komponen terpisah (tahun, bulan, hari), gunakan fungsi?",
+                options: ["=MAKEDATE()", "=DATE(tahun, bulan, hari)", "=CREATE()", "=BUILDDATE()"],
+                correct: 1,
+                explanation: "=DATE(tahun, bulan, hari) membuat tanggal dari tiga komponen terpisah."
+            },
+            {
+                question: "Shortcut keyboard untuk memasukkan tanggal hari ini adalah?",
+                options: ["Ctrl + D", "Ctrl + ;", "Ctrl + T", "Ctrl + Shift + ;"],
+                correct: 1,
+                explanation: "Ctrl + ; (titik koma) untuk tanggal hari ini. Ctrl + Shift + ; untuk waktu saat ini."
+            },
+            {
+                question: "Untuk menambah 3 bulan ke tanggal tertentu, gunakan fungsi?",
+                options: ["=ADDMONTH(tanggal, 3)", "=EDATE(tanggal, 3)", "=MONTHPLUS(tanggal, 3)", "=DATE.ADD(tanggal, 3)"],
+                correct: 1,
+                explanation: "=EDATE(tanggal, 3) menambahkan 3 bulan ke tanggal yang diberikan."
+            },
+            {
+                question: "Dalam =TEXT(tanggal, \"dddd\"), format \"dddd\" akan menampilkan?",
+                options: ["Tanggal 4 digit", "Nama hari lengkap", "Bulan lengkap", "Tahun 4 digit"],
+                correct: 1,
+                explanation: "Format \"dddd\" menampilkan nama hari lengkap (Senin, Selasa, dst). \"dd\" untuk tanggal 2 digit."
+            },
+            {
+                question: "Fungsi =YEARFRAC(\"1/1/2024\",\"30/6/2024\",1) akan menghasilkan?",
+                options: ["0.5000", "0.4945", "6", "180"],
+                correct: 1,
+                explanation: "YEARFRAC dengan basis 1 (Actual/Actual) menghitung pecahan tahun berdasarkan hari aktual. 6 bulan = sekitar 0.4945 tahun."
+            },
+            {
+                question: "Basis 0 dalam fungsi YEARFRAC menggunakan metode perhitungan?",
+                options: ["Actual/365", "Actual/360", "30/360 US", "Actual/Actual"],
+                correct: 2,
+                explanation: "Basis 0 menggunakan metode 30/360 US dimana setiap bulan dianggap 30 hari dan tahun 360 hari."
+            },
+            {
+                question: "Untuk menghitung bunga dengan presisi tinggi, kombinasi fungsi yang tepat adalah?",
+                options: ["Pokok × Rate × DATEDIF()", "Pokok × Rate × YEARFRAC()", "Pokok × Rate × NETWORKDAYS()", "Pokok × Rate × DAYS()"],
+                correct: 1,
+                explanation: "YEARFRAC memberikan pecahan tahun yang presisi untuk perhitungan bunga, berbeda dengan DATEDIF yang hanya memberikan tahun bulat."
+            },
+            {
+                question: "Fungsi =NOW() berbeda dengan =TODAY() karena?",
+                options: ["NOW() lebih akurat", "NOW() menampilkan waktu juga", "NOW() untuk tahun ini saja", "Tidak ada perbedaan"],
+                correct: 1,
+                explanation: "=NOW() menampilkan tanggal dan waktu saat ini, sedangkan =TODAY() hanya menampilkan tanggal."
+            },
+            {
+                question: "Untuk menghitung berapa hari kerja dalam bulan Desember 2024, formula yang tepat adalah?",
+                options: ["=NETWORKDAYS(\"1/12/2024\", \"31/12/2024\")", "=WORKDAYS(\"1/12/2024\", \"31/12/2024\")", "=BUSINESSDAYS(\"1/12/2024\", \"31/12/2024\")", "=WEEKDAYS(\"1/12/2024\", \"31/12/2024\")"],
+                correct: 0,
+                explanation: "=NETWORKDAYS(tanggal_awal, tanggal_akhir) menghitung hari kerja dalam periode tertentu."
+            },
+            {
+                question: "Kode weekend 17 dalam WORKDAY.INTL berarti?",
+                options: ["Minggu dan Senin libur", "Sabtu saja libur", "Jumat dan Sabtu libur", "Minggu saja libur"],
+                correct: 1,
+                explanation: "Kode 17 berarti hanya hari Sabtu yang libur. Kode 11-17 untuk hari libur tunggal."
+            },
+            {
+                question: "Untuk mendapatkan nama bulan dalam bahasa Indonesia, format yang benar adalah?",
+                options: ["=TEXT(tanggal, \"mmmm\")", "=TEXT(tanggal, \"[$-id]mmmm\")", "=TEXT(tanggal, \"[ID]mmmm\")", "=TEXT(tanggal, \"mmmm[ID]\")"],
+                correct: 1,
+                explanation: "Format [$-id] menentukan locale Indonesia. Tanpa ini, akan menggunakan bahasa sistem default."
+            },
+            {
+                question: "Fungsi =HOUR(), =MINUTE(), =SECOND() digunakan untuk?",
+                options: ["Membuat waktu", "Mengekstrak komponen waktu", "Menghitung durasi", "Mengkonversi waktu"],
+                correct: 1,
+                explanation: "Fungsi-fungsi ini mengekstrak komponen jam, menit, dan detik dari nilai waktu."
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let selectedQuestions = [];
+        let score = 0;
+        let totalQuestions = 5;
+        let currentAnswer = null;
+
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        function initializeQuiz() {
+            // Select random questions
+            const shuffledQuestions = shuffleArray(questionBank);
+            selectedQuestions = shuffledQuestions.slice(0, totalQuestions);
+            
+            // Reset quiz state
+            currentQuestionIndex = 0;
+            score = 0;
+            currentAnswer = null;
+            
+            // Update counter
+            document.getElementById('total-num').textContent = totalQuestions;
+            
+            // Load first question
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const question = selectedQuestions[currentQuestionIndex];
+            const questionContainer = document.getElementById('current-question');
+            
+            // Shuffle options
+            const shuffledOptions = question.options.map((option, index) => ({
+                text: option,
+                isCorrect: index === question.correct
+            }));
+            
+            // Shuffle the options array
+            const shuffledOptionsArray = shuffleArray(shuffledOptions);
+            
+            questionContainer.innerHTML = `
+                <h3 class="text-xl font-bold text-gray-800 mb-6">Pertanyaan ${currentQuestionIndex + 1}: ${question.question}</h3>
+                <div class="space-y-3">
+                    ${shuffledOptionsArray.map((option, index) => `
+                        <div class="quiz-option border-2 border-gray-300 rounded-lg p-4" onclick="selectAnswer(this, ${option.isCorrect})">
+                            ${String.fromCharCode(65 + index)}. ${option.text}
+                        </div>
+                    `).join('')}
+                </div>
+                <div id="explanation" class="mt-6 p-4 bg-blue-50 rounded-lg hidden">
+                    <p class="text-blue-800"><strong>Penjelasan:</strong> ${question.explanation}</p>
+                </div>
+            `;
+            
+            // Update question counter
+            document.getElementById('current-num').textContent = currentQuestionIndex + 1;
+            
+            // Update navigation buttons
+            updateNavigation();
+        }
+
+        function selectAnswer(element, isCorrect) {
+            // Prevent multiple selections
+            if (currentAnswer !== null) return;
+            
+            currentAnswer = isCorrect;
+            
+            // Disable all options
+            const allOptions = element.parentNode.querySelectorAll('.quiz-option');
+            allOptions.forEach(option => {
+                option.style.pointerEvents = 'none';
+            });
+
+            // Mark the selected answer
+            if (isCorrect) {
+                element.classList.add('correct');
+                score++;
+            } else {
+                element.classList.add('incorrect');
+                // Show the correct answer
+                allOptions.forEach(option => {
+                    if (option.onclick.toString().includes('true')) {
+                        option.classList.add('correct');
+                    }
+                });
+            }
+
+            // Show explanation
+            document.getElementById('explanation').classList.remove('hidden');
+            
+            // Show next button
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < totalQuestions - 1) {
+                currentQuestionIndex++;
+                currentAnswer = null;
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                currentAnswer = null;
+                loadQuestion();
+            }
+        }
+
+        function updateNavigation() {
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            
+            // Show/hide previous button
+            if (currentQuestionIndex === 0) {
+                prevBtn.classList.add('hidden');
+            } else {
+                prevBtn.classList.remove('hidden');
+            }
+            
+            // Hide next button initially (shown after answer selection)
+            nextBtn.classList.add('hidden');
+            
+            // Update next button text
+            if (currentQuestionIndex === totalQuestions - 1) {
+                nextBtn.textContent = 'Selesai';
+            } else {
+                nextBtn.textContent = 'Selanjutnya →';
+            }
+        }
+
+        function showResults() {
+            // Hide current question and navigation
+            document.getElementById('current-question').classList.add('hidden');
+            document.getElementById('quiz-navigation').classList.add('hidden');
+            
+            // Show results
+            document.getElementById('quiz-result').classList.remove('hidden');
+            document.getElementById('final-score').textContent = `${score}/${totalQuestions}`;
+        }
+
+        function restartQuiz() {
+            // Hide results
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-navigation').classList.remove('hidden');
+            document.getElementById('current-question').classList.remove('hidden');
+            
+            // Initialize new quiz
+            initializeQuiz();
+        }
+
+        // Initialize quiz when page loads
+        window.addEventListener('load', function() {
+            initializeQuiz();
+        });
+
+        // Add fade-in animation on scroll
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.fade-in');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.style.animationDelay = '0.2s';
+                    element.style.animationFillMode = 'forwards';
+                }
+            });
+        }
+
+        window.addEventListener('scroll', animateOnScroll);
+        window.addEventListener('load', animateOnScroll);
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9926be5f61563f7b',t:'MTc2MTExMjUwNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

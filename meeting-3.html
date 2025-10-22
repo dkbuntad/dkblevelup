@@ -1,0 +1,2070 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DKB Level Up - Meeting 3</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #fef3c7 0%, #ddd6fe 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+            overflow: hidden;
+            word-wrap: break-word;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .code-container {
+            overflow-x: auto;
+            max-width: 100%;
+        }
+        
+        .code-container code {
+            white-space: pre-wrap;
+            word-break: break-all;
+            font-size: 0.75rem;
+            line-height: 1.4;
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeIn 0.8s ease forwards;
+        }
+        
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .excel-table {
+            border-collapse: collapse;
+            font-size: 0.8rem;
+            width: 100%;
+            table-layout: fixed;
+        }
+        
+        .excel-table th, .excel-table td {
+            border: 1px solid #d1d5db;
+            padding: 4px 6px;
+            text-align: center;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            hyphens: auto;
+            font-size: 0.75rem;
+            line-height: 1.2;
+        }
+        
+        @media (max-width: 768px) {
+            .excel-table {
+                font-size: 0.7rem;
+            }
+            .excel-table th, .excel-table td {
+                padding: 3px 4px;
+                font-size: 0.65rem;
+            }
+        }
+        
+        .excel-table th {
+            background-color: #f3f4f6;
+            font-weight: 600;
+        }
+        
+        .formula-result {
+            background-color: #dcfce7;
+            color: #166534;
+            font-weight: 600;
+        }
+        
+        .formula-error {
+            background-color: #fef2f2;
+            color: #dc2626;
+            font-weight: 600;
+        }
+        
+        .formula-true {
+            background-color: #dbeafe;
+            color: #1d4ed8;
+            font-weight: 600;
+        }
+        
+        .formula-false {
+            background-color: #fef3c7;
+            color: #d97706;
+            font-weight: 600;
+        }
+        
+        .quiz-option {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .quiz-option:hover {
+            background-color: #f0f9ff;
+            border-color: #0ea5e9;
+        }
+        
+        .quiz-option.correct {
+            background-color: #dcfce7;
+            border-color: #16a34a;
+            color: #166534;
+        }
+        
+        .quiz-option.incorrect {
+            background-color: #fef2f2;
+            border-color: #dc2626;
+            color: #991b1b;
+        }
+        
+        .comparison-table {
+            background: linear-gradient(45deg, #f8fafc, #f1f5f9);
+        }
+        
+        .operator-demo {
+            background: linear-gradient(135deg, #e0f2fe, #f0f9ff);
+        }
+    </style>
+</head>
+<body class="min-h-full">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <img src="LOGO DKB.png" alt="Logo" class="h-4 w-auto" />
+                    <span class="text-xl font-bold text-gray-800">DKB Level Up - Meeting 3</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-purple-600 transition-colors">Beranda</a>
+                    <a href="#materi" class="text-gray-700 hover:text-purple-600 transition-colors">Materi</a>
+                    <a href="#perbandingan" class="text-gray-700 hover:text-purple-600 transition-colors">Perbandingan</a>
+                    <a href="#aplikasi-kerja" class="text-gray-700 hover:text-purple-600 transition-colors">Dunia Kerja</a>
+                    <a href="#latihan" class="text-gray-700 hover:text-purple-600 transition-colors">Latihan</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="gradient-bg min-h-full py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="fade-in">
+                <div class="flex justify-center mb-6 pulse-animation">
+                    <img src="LOGO DKB.png" alt="Logo" class="h-16 w-auto" />
+                </div>
+                <h1 class="text-4xl md:text-6xl font-bold text-gray-800 mb-6">
+                    Master Fungsi Logika & Perhitungan Excel! 🚀
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-600 mb-8 max-w-3xl mx-auto">
+                    Kuasai semua fungsi logika dan perhitungan Excel dari IF hingga operator perbandingan. 
+                    Belajar dengan cara yang mudah dipahami dan langsung bisa dipraktikkan!
+                </p>
+                <button onclick="scrollToSection('materi')" class="bg-purple-500 hover:bg-purple-600 text-white font-bold py-4 px-8 rounded-full text-lg transition-all duration-300 transform hover:scale-105 shadow-lg">
+                    Mulai Belajar Sekarang 🎯
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Materi Section -->
+    <section id="materi" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">📚 Materi Pembelajaran</h2>
+                <p class="text-xl text-gray-600">Pelajari fungsi-fungsi logika dan perhitungan yang powerful</p>
+            </div>
+
+            <!-- Kategori 1: Fungsi Logika Dasar -->
+            <div class="mb-16">
+                <h3 class="text-2xl font-bold text-purple-600 mb-8 flex items-center">
+                    <span class="text-3xl mr-3">🔀</span>
+                    Fungsi Logika Dasar
+                </h3>
+                
+                <div class="grid lg:grid-cols-2 gap-6">
+                    <!-- IF Function -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">IF - Logika Kondisional</h4>
+                        <p class="text-gray-600 mb-4">Membuat keputusan berdasarkan kondisi tertentu</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4 code-container">
+                            <code class="text-blue-600 font-mono">=IF(kondisi, nilai_jika_benar, nilai_jika_salah)</code>
+                        </div>
+                        
+                        <!-- Basic Examples -->
+                        <div class="mb-6">
+                            <h5 class="font-bold text-gray-700 mb-3">📋 Contoh Dasar:</h5>
+                            <table class="excel-table w-full mb-4">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 15%">A</th>
+                                        <th style="width: 15%">B</th>
+                                        <th style="width: 45%">Formula</th>
+                                        <th style="width: 25%">Hasil</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>85</td>
+                                        <td>Nilai</td>
+                                        <td>=IF(A1>=75,"LULUS","TIDAK")</td>
+                                        <td class="formula-result">LULUS</td>
+                                    </tr>
+                                    <tr>
+                                        <td>65</td>
+                                        <td>Nilai</td>
+                                        <td>=IF(A2>=75,"LULUS","TIDAK")</td>
+                                        <td class="formula-error">TIDAK</td>
+                                    </tr>
+                                    <tr>
+                                        <td>1500000</td>
+                                        <td>Gaji</td>
+                                        <td>=IF(A3>2000000,"TINGGI","RENDAH")</td>
+                                        <td class="formula-error">RENDAH</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Nested IF Examples -->
+                        <div class="mb-4">
+                            <h5 class="font-bold text-gray-700 mb-3">🔗 IF Bertingkat (Nested IF):</h5>
+                            <table class="excel-table w-full mb-4">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 20%">Nilai</th>
+                                        <th style="width: 60%">Formula</th>
+                                        <th style="width: 20%">Grade</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>95</td>
+                                        <td class="text-xs">=IF(A1>=90,"A",IF(A1>=80,"B",IF(A1>=70,"C","D")))</td>
+                                        <td class="formula-result">A</td>
+                                    </tr>
+                                    <tr>
+                                        <td>75</td>
+                                        <td class="text-xs">=IF(A2>=90,"A",IF(A2>=80,"B",IF(A2>=70,"C","D")))</td>
+                                        <td class="formula-result">C</td>
+                                    </tr>
+                                    <tr>
+                                        <td>65</td>
+                                        <td class="text-xs">=IF(A3>=90,"A",IF(A3>=80,"B",IF(A3>=70,"C","D")))</td>
+                                        <td class="formula-error">D</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <p class="text-sm text-gray-500">💡 IF adalah fondasi logika Excel. Bisa dikombinasikan dengan fungsi lain untuk logika yang kompleks</p>
+                    </div>
+
+                    <!-- IFS Function -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">IFS - Multiple Conditions</h4>
+                        <p class="text-gray-600 mb-4">Alternatif yang lebih bersih untuk nested IF dengan banyak kondisi</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4 code-container">
+                            <code class="text-blue-600 font-mono">=IFS(kondisi1, nilai1, kondisi2, nilai2, ...)</code>
+                        </div>
+                        
+                        <!-- Comparison with Nested IF -->
+                        <div class="mb-6">
+                            <h5 class="font-bold text-gray-700 mb-3">⚖️ Perbandingan dengan Nested IF:</h5>
+                            <div class="bg-yellow-50 p-3 rounded-lg mb-4 code-container">
+                                <p class="text-sm font-semibold text-yellow-800 mb-2">❌ Nested IF (Rumit):</p>
+                                <code class="text-blue-600 font-mono text-xs">
+                                    =IF(A1>=90,"A",IF(A1>=80,"B",IF(A1>=70,"C",IF(A1>=60,"D","E"))))
+                                </code>
+                            </div>
+                            <div class="bg-green-50 p-3 rounded-lg mb-4 code-container">
+                                <p class="text-sm font-semibold text-green-800 mb-2">✅ IFS (Lebih Bersih):</p>
+                                <code class="text-blue-600 font-mono text-xs">
+                                    =IFS(A1>=90,"A", A1>=80,"B", A1>=70,"C", A1>=60,"D", TRUE,"E")
+                                </code>
+                            </div>
+                        </div>
+
+                        <!-- Practical Examples -->
+                        <div class="mb-4">
+                            <h5 class="font-bold text-gray-700 mb-3">🎯 Contoh Praktis:</h5>
+                            <table class="excel-table w-full mb-4">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 20%">Nilai</th>
+                                        <th style="width: 60%">Formula IFS</th>
+                                        <th style="width: 20%">Grade</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>95</td>
+                                        <td class="text-xs">=IFS(A1>=90,"A", A1>=80,"B", A1>=70,"C", TRUE,"D")</td>
+                                        <td class="formula-result">A</td>
+                                    </tr>
+                                    <tr>
+                                        <td>82</td>
+                                        <td class="text-xs">=IFS(A2>=90,"A", A2>=80,"B", A2>=70,"C", TRUE,"D")</td>
+                                        <td class="formula-result">B</td>
+                                    </tr>
+                                    <tr>
+                                        <td>65</td>
+                                        <td class="text-xs">=IFS(A3>=90,"A", A3>=80,"B", A3>=70,"C", TRUE,"D")</td>
+                                        <td class="formula-error">D</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Advanced Usage -->
+                        <div class="mb-4">
+                            <h5 class="font-bold text-gray-700 mb-3">🚀 Penggunaan Lanjutan:</h5>
+                            <div class="bg-blue-50 p-4 rounded-lg">
+                                <p class="text-sm font-semibold text-blue-800 mb-2">Bonus Karyawan Berdasarkan Performa:</p>
+                                <code class="text-blue-600 font-mono text-xs">
+                                    =IFS(B1="Excellent",A1*0.2, B1="Good",A1*0.15, B1="Average",A1*0.1, TRUE,0)
+                                </code>
+                            </div>
+                        </div>
+                        
+                        <p class="text-sm text-gray-500">💡 IFS lebih mudah dibaca dan di-maintain dibanding nested IF. Gunakan TRUE sebagai kondisi terakhir untuk "else"</p>
+                    </div>
+
+                    <!-- IFERROR Function -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">IFERROR - Error Handling</h4>
+                        <p class="text-gray-600 mb-4">Menangani error dengan nilai alternatif yang user-friendly</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4 code-container">
+                            <code class="text-blue-600 font-mono">=IFERROR(formula, nilai_jika_error)</code>
+                        </div>
+                        
+                        <!-- Common Error Types -->
+                        <div class="mb-6">
+                            <h5 class="font-bold text-gray-700 mb-3">⚠️ Jenis Error yang Ditangani:</h5>
+                            <table class="excel-table w-full mb-4">
+                                <thead>
+                                    <tr>
+                                        <th>Error Type</th>
+                                        <th>Penyebab</th>
+                                        <th>Contoh</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>#DIV/0!</strong></td>
+                                        <td>Pembagian dengan nol</td>
+                                        <td>=10/0</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>#VALUE!</strong></td>
+                                        <td>Tipe data salah</td>
+                                        <td>=10+"ABC"</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>#N/A</strong></td>
+                                        <td>Data tidak ditemukan</td>
+                                        <td>=VLOOKUP("X",A:B,2,0)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>#REF!</strong></td>
+                                        <td>Referensi tidak valid</td>
+                                        <td>Sel dihapus</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Practical Examples -->
+                        <div class="mb-6">
+                            <h5 class="font-bold text-gray-700 mb-3">🎯 Contoh Praktis:</h5>
+                            <table class="excel-table w-full mb-4">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 15%">Skenario</th>
+                                        <th style="width: 25%">Tanpa IFERROR</th>
+                                        <th style="width: 40%">Dengan IFERROR</th>
+                                        <th style="width: 20%">Hasil</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Pembagian</td>
+                                        <td class="text-xs">=A1/B1</td>
+                                        <td class="text-xs">=IFERROR(A1/B1,"Tidak bisa dibagi")</td>
+                                        <td class="formula-result text-xs">Tidak bisa dibagi</td>
+                                    </tr>
+                                    <tr>
+                                        <td>VLOOKUP</td>
+                                        <td class="text-xs">=VLOOKUP(C1,A:B,2,0)</td>
+                                        <td class="text-xs">=IFERROR(VLOOKUP(C1,A:B,2,0),"Data tidak ditemukan")</td>
+                                        <td class="formula-result text-xs">Data tidak ditemukan</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Persentase</td>
+                                        <td class="text-xs">=A1/B1*100</td>
+                                        <td class="text-xs">=IFERROR(A1/B1*100&"%","0%")</td>
+                                        <td class="formula-result">0%</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Best Practices -->
+                        <div class="mb-4">
+                            <h5 class="font-bold text-gray-700 mb-3">✨ Best Practices:</h5>
+                            <div class="space-y-3 text-sm">
+                                <div class="bg-green-50 p-3 rounded-lg">
+                                    <p><strong>✅ Good:</strong> <code>=IFERROR(A1/B1,"Pembagi tidak boleh nol")</code></p>
+                                </div>
+                                <div class="bg-red-50 p-3 rounded-lg">
+                                    <p><strong>❌ Avoid:</strong> <code>=IFERROR(A1/B1,"")</code> (pesan kosong tidak informatif)</p>
+                                </div>
+                                <div class="bg-blue-50 p-3 rounded-lg">
+                                    <p><strong>💡 Tip:</strong> Gunakan pesan error yang jelas dan actionable untuk user</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <p class="text-sm text-gray-500">💡 IFERROR membuat spreadsheet lebih professional dan user-friendly dengan menghilangkan error yang mengganggu</p>
+                    </div>
+
+                    <!-- AND, OR, NOT Functions -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">AND, OR, NOT - Logical Operators</h4>
+                        <p class="text-gray-600 mb-4">Menggabungkan multiple kondisi dengan operator logika</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4 code-container">
+                            <code class="text-blue-600 font-mono">
+                                =AND(kondisi1, kondisi2, ...)<br>
+                                =OR(kondisi1, kondisi2, ...)<br>
+                                =NOT(kondisi)
+                            </code>
+                        </div>
+                        
+                        <!-- Truth Table -->
+                        <div class="mb-6">
+                            <h5 class="font-bold text-gray-700 mb-3">📊 Truth Table:</h5>
+                            <table class="excel-table w-full mb-4">
+                                <thead>
+                                    <tr>
+                                        <th>A</th>
+                                        <th>B</th>
+                                        <th>AND(A,B)</th>
+                                        <th>OR(A,B)</th>
+                                        <th>NOT(A)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="formula-true">TRUE</td>
+                                        <td class="formula-true">TRUE</td>
+                                        <td class="formula-true">TRUE</td>
+                                        <td class="formula-true">TRUE</td>
+                                        <td class="formula-false">FALSE</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="formula-true">TRUE</td>
+                                        <td class="formula-false">FALSE</td>
+                                        <td class="formula-false">FALSE</td>
+                                        <td class="formula-true">TRUE</td>
+                                        <td class="formula-false">FALSE</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="formula-false">FALSE</td>
+                                        <td class="formula-true">TRUE</td>
+                                        <td class="formula-false">FALSE</td>
+                                        <td class="formula-true">TRUE</td>
+                                        <td class="formula-true">TRUE</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="formula-false">FALSE</td>
+                                        <td class="formula-false">FALSE</td>
+                                        <td class="formula-false">FALSE</td>
+                                        <td class="formula-false">FALSE</td>
+                                        <td class="formula-true">TRUE</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Practical Examples -->
+                        <div class="mb-6">
+                            <h5 class="font-bold text-gray-700 mb-3">🎯 Contoh Praktis:</h5>
+                            <table class="excel-table w-full mb-4">
+                                <thead>
+                                    <tr>
+                                        <th>Skenario</th>
+                                        <th>Formula</th>
+                                        <th>Hasil</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Bonus (Nilai ≥80 DAN Absen ≥90%)</td>
+                                        <td>=IF(AND(B1>=80,C1>=90),"Dapat Bonus","Tidak")</td>
+                                        <td class="formula-result">Dapat Bonus</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Lulus (Nilai ≥70 ATAU Remedial ≥75)</td>
+                                        <td>=IF(OR(B2>=70,C2>=75),"LULUS","TIDAK LULUS")</td>
+                                        <td class="formula-result">LULUS</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Bukan Karyawan Tetap</td>
+                                        <td>=IF(NOT(D3="Tetap"),"Kontrak","Tetap")</td>
+                                        <td class="formula-result">Kontrak</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Complex Combinations -->
+                        <div class="mb-4">
+                            <h5 class="font-bold text-gray-700 mb-3">🔗 Kombinasi Kompleks:</h5>
+                            <div class="bg-blue-50 p-4 rounded-lg">
+                                <p class="text-sm font-semibold text-blue-800 mb-2">Promosi Karyawan:</p>
+                                <code class="text-blue-600 font-mono text-xs">
+                                    =IF(AND(OR(B1="Manager",B1="Senior"),C1>=3,D1>=85),"Promosi","Belum Memenuhi")
+                                </code>
+                                <p class="text-xs text-blue-700 mt-2">Kondisi: (Manager ATAU Senior) DAN (Pengalaman ≥3 tahun) DAN (Performa ≥85)</p>
+                            </div>
+                        </div>
+                        
+                        <p class="text-sm text-gray-500">💡 Kombinasikan AND, OR, NOT untuk membuat logika bisnis yang kompleks dan akurat</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kategori 2: Fungsi Perhitungan -->
+            <div class="mb-16">
+                <h3 class="text-2xl font-bold text-green-600 mb-8 flex items-center">
+                    <span class="text-3xl mr-3">🧮</span>
+                    Fungsi Perhitungan
+                </h3>
+                
+                <div class="grid lg:grid-cols-2 gap-6">
+                    <!-- SUM Functions -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">SUM, SUMIF, SUMIFS - Penjumlahan</h4>
+                        <p class="text-gray-600 mb-4">Menjumlahkan data dengan berbagai kriteria</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <code class="text-blue-600 font-mono">
+                                =SUM(range)<br>
+                                =SUMIF(range, kriteria, [sum_range])<br>
+                                =SUMIFS(sum_range, criteria_range1, criteria1, ...)
+                            </code>
+                        </div>
+                        
+                        <!-- Basic Examples -->
+                        <div class="mb-6">
+                            <h5 class="font-bold text-gray-700 mb-3">📋 Contoh Data Penjualan:</h5>
+                            <table class="excel-table w-full mb-4">
+                                <thead>
+                                    <tr>
+                                        <th>Produk</th>
+                                        <th>Region</th>
+                                        <th>Penjualan</th>
+                                        <th>Bulan</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Laptop</td>
+                                        <td>Jakarta</td>
+                                        <td>5000000</td>
+                                        <td>Jan</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Mouse</td>
+                                        <td>Bandung</td>
+                                        <td>150000</td>
+                                        <td>Jan</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Laptop</td>
+                                        <td>Surabaya</td>
+                                        <td>7500000</td>
+                                        <td>Feb</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Keyboard</td>
+                                        <td>Jakarta</td>
+                                        <td>300000</td>
+                                        <td>Feb</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Function Examples -->
+                        <div class="mb-6">
+                            <h5 class="font-bold text-gray-700 mb-3">🎯 Contoh Penggunaan:</h5>
+                            <table class="excel-table w-full mb-4">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 15%">Fungsi</th>
+                                        <th style="width: 40%">Formula</th>
+                                        <th style="width: 20%">Hasil</th>
+                                        <th style="width: 25%">Keterangan</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>SUM</strong></td>
+                                        <td class="text-xs">=SUM(C2:C5)</td>
+                                        <td class="formula-result text-xs">12,950,000</td>
+                                        <td class="text-xs">Total semua penjualan</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>SUMIF</strong></td>
+                                        <td class="text-xs">=SUMIF(A2:A5,"Laptop",C2:C5)</td>
+                                        <td class="formula-result text-xs">12,500,000</td>
+                                        <td class="text-xs">Total penjualan Laptop</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>SUMIF</strong></td>
+                                        <td class="text-xs">=SUMIF(B2:B5,"Jakarta",C2:C5)</td>
+                                        <td class="formula-result text-xs">5,300,000</td>
+                                        <td class="text-xs">Total penjualan Jakarta</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>SUMIFS</strong></td>
+                                        <td class="text-xs">=SUMIFS(C2:C5,A2:A5,"Laptop",D2:D5,"Feb")</td>
+                                        <td class="formula-result text-xs">7,500,000</td>
+                                        <td class="text-xs">Laptop di bulan Feb</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Advanced Criteria -->
+                        <div class="mb-4">
+                            <h5 class="font-bold text-gray-700 mb-3">🚀 Kriteria Lanjutan:</h5>
+                            <div class="space-y-3 text-sm">
+                                <div class="bg-blue-50 p-3 rounded-lg">
+                                    <p><strong>Penjualan > 1 juta:</strong> <code>=SUMIF(C2:C5,">1000000")</code></p>
+                                </div>
+                                <div class="bg-green-50 p-3 rounded-lg">
+                                    <p><strong>Bukan Jakarta:</strong> <code>=SUMIF(B2:B5,"<>Jakarta",C2:C5)</code></p>
+                                </div>
+                                <div class="bg-purple-50 p-3 rounded-lg">
+                                    <p><strong>Multiple criteria:</strong> <code>=SUMIFS(C2:C5,C2:C5,">1000000",B2:B5,"Jakarta")</code></p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <p class="text-sm text-gray-500">💡 SUMIFS lebih powerful untuk multiple criteria. Gunakan wildcard (*,?) untuk pattern matching</p>
+                    </div>
+
+                    <!-- COUNT Functions -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">COUNTA, COUNTIF, COUNTIFS - Penghitungan</h4>
+                        <p class="text-gray-600 mb-4">Menghitung jumlah data yang memenuhi kriteria</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <code class="text-blue-600 font-mono">
+                                =COUNTA(range)<br>
+                                =COUNTIF(range, kriteria)<br>
+                                =COUNTIFS(criteria_range1, criteria1, ...)
+                            </code>
+                        </div>
+                        
+                        <!-- Function Differences -->
+                        <div class="mb-6">
+                            <h5 class="font-bold text-gray-700 mb-3">🔍 Perbedaan COUNT Functions:</h5>
+                            <table class="excel-table w-full mb-4">
+                                <thead>
+                                    <tr>
+                                        <th>Fungsi</th>
+                                        <th>Yang Dihitung</th>
+                                        <th>Contoh</th>
+                                        <th>Hasil</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>COUNT</strong></td>
+                                        <td>Sel berisi angka</td>
+                                        <td>=COUNT(A1:A5)</td>
+                                        <td class="formula-result">3</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>COUNTA</strong></td>
+                                        <td>Sel tidak kosong</td>
+                                        <td>=COUNTA(A1:A5)</td>
+                                        <td class="formula-result">4</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>COUNTBLANK</strong></td>
+                                        <td>Sel kosong</td>
+                                        <td>=COUNTBLANK(A1:A5)</td>
+                                        <td class="formula-result">1</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Practical Examples -->
+                        <div class="mb-6">
+                            <h5 class="font-bold text-gray-700 mb-3">🎯 Contoh Praktis (Data Karyawan):</h5>
+                            <table class="excel-table w-full mb-4">
+                                <thead>
+                                    <tr>
+                                        <th>Fungsi</th>
+                                        <th>Formula</th>
+                                        <th>Hasil</th>
+                                        <th>Keterangan</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>COUNTA</strong></td>
+                                        <td>=COUNTA(A2:A100)</td>
+                                        <td class="formula-result">45</td>
+                                        <td>Total karyawan</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>COUNTIF</strong></td>
+                                        <td>=COUNTIF(B2:B100,"Manager")</td>
+                                        <td class="formula-result">8</td>
+                                        <td>Jumlah Manager</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>COUNTIF</strong></td>
+                                        <td>=COUNTIF(C2:C100,">5000000")</td>
+                                        <td class="formula-result">12</td>
+                                        <td>Gaji > 5 juta</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>COUNTIFS</strong></td>
+                                        <td>=COUNTIFS(B2:B100,"Manager",D2:D100,"Jakarta")</td>
+                                        <td class="formula-result">3</td>
+                                        <td>Manager di Jakarta</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Advanced Usage -->
+                        <div class="mb-4">
+                            <h5 class="font-bold text-gray-700 mb-3">🚀 Penggunaan Lanjutan:</h5>
+                            <div class="space-y-3 text-sm">
+                                <div class="bg-blue-50 p-3 rounded-lg">
+                                    <p><strong>Persentase:</strong> <code>=COUNTIF(range,"Lulus")/COUNTA(range)*100</code></p>
+                                </div>
+                                <div class="bg-green-50 p-3 rounded-lg">
+                                    <p><strong>Wildcard:</strong> <code>=COUNTIF(A:A,"*Jakarta*")</code> (mengandung "Jakarta")</p>
+                                </div>
+                                <div class="bg-purple-50 p-3 rounded-lg">
+                                    <p><strong>Date Range:</strong> <code>=COUNTIFS(D:D,">="&DATE(2024,1,1),D:D,"<="&DATE(2024,12,31))</code></p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <p class="text-sm text-gray-500">💡 COUNT functions sangat berguna untuk dashboard dan analisis data. Kombinasikan dengan fungsi lain untuk insight yang powerful</p>
+                    </div>
+
+                    <!-- AVERAGE Functions -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">AVERAGE, AVERAGEIF, AVERAGEIFS - Rata-rata</h4>
+                        <p class="text-gray-600 mb-4">Menghitung rata-rata dengan berbagai kriteria</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <code class="text-blue-600 font-mono">
+                                =AVERAGE(range)<br>
+                                =AVERAGEIF(range, kriteria, [average_range])<br>
+                                =AVERAGEIFS(average_range, criteria_range1, criteria1, ...)
+                            </code>
+                        </div>
+                        
+                        <!-- Sample Data -->
+                        <div class="mb-6">
+                            <h5 class="font-bold text-gray-700 mb-3">📋 Contoh Data Nilai Siswa:</h5>
+                            <table class="excel-table w-full mb-4">
+                                <thead>
+                                    <tr>
+                                        <th>Nama</th>
+                                        <th>Kelas</th>
+                                        <th>Matematika</th>
+                                        <th>Fisika</th>
+                                        <th>Kimia</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Andi</td>
+                                        <td>12A</td>
+                                        <td>85</td>
+                                        <td>78</td>
+                                        <td>82</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Budi</td>
+                                        <td>12B</td>
+                                        <td>92</td>
+                                        <td>88</td>
+                                        <td>90</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Cici</td>
+                                        <td>12A</td>
+                                        <td>78</td>
+                                        <td>85</td>
+                                        <td>80</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Dedi</td>
+                                        <td>12B</td>
+                                        <td>88</td>
+                                        <td>82</td>
+                                        <td>86</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Function Examples -->
+                        <div class="mb-6">
+                            <h5 class="font-bold text-gray-700 mb-3">🎯 Contoh Penggunaan:</h5>
+                            <table class="excel-table w-full mb-4">
+                                <thead>
+                                    <tr>
+                                        <th>Fungsi</th>
+                                        <th>Formula</th>
+                                        <th>Hasil</th>
+                                        <th>Keterangan</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>AVERAGE</strong></td>
+                                        <td>=AVERAGE(C2:C5)</td>
+                                        <td class="formula-result">85.75</td>
+                                        <td>Rata-rata Matematika</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>AVERAGEIF</strong></td>
+                                        <td>=AVERAGEIF(B2:B5,"12A",C2:C5)</td>
+                                        <td class="formula-result">81.5</td>
+                                        <td>Rata-rata Matematika kelas 12A</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>AVERAGEIF</strong></td>
+                                        <td>=AVERAGEIF(C2:C5,">85",C2:C5)</td>
+                                        <td class="formula-result">90</td>
+                                        <td>Rata-rata nilai > 85</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>AVERAGEIFS</strong></td>
+                                        <td>=AVERAGEIFS(D2:D5,B2:B5,"12B",C2:C5,">85")</td>
+                                        <td class="formula-result">88</td>
+                                        <td>Rata-rata Fisika kelas 12B dengan Matematika > 85</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Business Applications -->
+                        <div class="mb-6">
+                            <h5 class="font-bold text-gray-700 mb-3">💼 Aplikasi Bisnis:</h5>
+                            <div class="space-y-3 text-sm">
+                                <div class="bg-blue-50 p-3 rounded-lg">
+                                    <p><strong>Performance Review:</strong> <code>=AVERAGEIF(Department,"Sales",Performance_Score)</code></p>
+                                </div>
+                                <div class="bg-green-50 p-3 rounded-lg">
+                                    <p><strong>Customer Satisfaction:</strong> <code>=AVERAGEIFS(Rating,Product,"Laptop",Month,">=Jan")</code></p>
+                                </div>
+                                <div class="bg-purple-50 p-3 rounded-lg">
+                                    <p><strong>Regional Analysis:</strong> <code>=AVERAGEIFS(Sales,Region,"Jakarta",Quarter,"Q1")</code></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Handling Errors -->
+                        <div class="mb-4">
+                            <h5 class="font-bold text-gray-700 mb-3">⚠️ Error Handling:</h5>
+                            <div class="bg-yellow-50 p-4 rounded-lg">
+                                <p class="text-sm font-semibold text-yellow-800 mb-2">Kombinasi dengan IFERROR:</p>
+                                <code class="text-blue-600 font-mono text-xs">
+                                    =IFERROR(AVERAGEIF(range,criteria),"Tidak ada data yang memenuhi kriteria")
+                                </code>
+                            </div>
+                        </div>
+                        
+                        <p class="text-sm text-gray-500">💡 AVERAGE functions mengabaikan sel kosong dan teks. Gunakan untuk analisis performa dan benchmarking</p>
+                    </div>
+
+                    <!-- Operators -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover operator-demo">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">Operator Perbandingan</h4>
+                        <p class="text-gray-600 mb-4">Operator untuk membandingkan nilai dalam formula</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <code class="text-blue-600 font-mono">
+                                = (sama dengan) | <> (tidak sama dengan)<br>
+                                > (lebih besar) | >= (lebih besar sama dengan)<br>
+                                < (lebih kecil) | <= (lebih kecil sama dengan)
+                            </code>
+                        </div>
+                        
+                        <!-- Operator Examples -->
+                        <div class="mb-6">
+                            <h5 class="font-bold text-gray-700 mb-3">📊 Contoh Penggunaan Operator:</h5>
+                            <table class="excel-table w-full mb-4">
+                                <thead>
+                                    <tr>
+                                        <th>Operator</th>
+                                        <th>Contoh Formula</th>
+                                        <th>Hasil</th>
+                                        <th>Keterangan</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>=</strong></td>
+                                        <td>=IF(A1=100,"Perfect","Not Perfect")</td>
+                                        <td class="formula-result">Perfect</td>
+                                        <td>Sama dengan</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong><></strong></td>
+                                        <td>=COUNTIF(B:B,"<>Jakarta")</td>
+                                        <td class="formula-result">25</td>
+                                        <td>Tidak sama dengan</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>></strong></td>
+                                        <td>=SUMIF(C:C,">1000000")</td>
+                                        <td class="formula-result">15000000</td>
+                                        <td>Lebih besar dari</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>>=</strong></td>
+                                        <td>=AVERAGEIF(D:D,">=75")</td>
+                                        <td class="formula-result">82.5</td>
+                                        <td>Lebih besar sama dengan</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong><</strong></td>
+                                        <td>=COUNTIF(E:E,"<18")</td>
+                                        <td class="formula-result">5</td>
+                                        <td>Lebih kecil dari</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong><=</strong></td>
+                                        <td>=SUMIF(F:F,"<=50000")</td>
+                                        <td class="formula-result">200000</td>
+                                        <td>Lebih kecil sama dengan</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Text Comparisons -->
+                        <div class="mb-6">
+                            <h5 class="font-bold text-gray-700 mb-3">📝 Perbandingan Teks:</h5>
+                            <table class="excel-table w-full mb-4">
+                                <thead>
+                                    <tr>
+                                        <th>Operator</th>
+                                        <th>Contoh</th>
+                                        <th>Hasil</th>
+                                        <th>Keterangan</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>=</strong></td>
+                                        <td>=COUNTIF(A:A,"Jakarta")</td>
+                                        <td class="formula-result">10</td>
+                                        <td>Exact match</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong><></strong></td>
+                                        <td>=COUNTIF(A:A,"<>Jakarta")</td>
+                                        <td class="formula-result">40</td>
+                                        <td>Bukan Jakarta</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>></strong></td>
+                                        <td>=COUNTIF(A:A,">M")</td>
+                                        <td class="formula-result">15</td>
+                                        <td>Alfabetis setelah M</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Wildcard</strong></td>
+                                        <td>=COUNTIF(A:A,"*Jakarta*")</td>
+                                        <td class="formula-result">12</td>
+                                        <td>Mengandung "Jakarta"</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Date Comparisons -->
+                        <div class="mb-4">
+                            <h5 class="font-bold text-gray-700 mb-3">📅 Perbandingan Tanggal:</h5>
+                            <div class="space-y-3 text-sm">
+                                <div class="bg-blue-50 p-3 rounded-lg">
+                                    <p><strong>Setelah tanggal:</strong> <code>=COUNTIF(A:A,">="&DATE(2024,1,1))</code></p>
+                                </div>
+                                <div class="bg-green-50 p-3 rounded-lg">
+                                    <p><strong>Bulan ini:</strong> <code>=SUMIFS(B:B,A:A,">="&EOMONTH(TODAY(),-1)+1,A:A,"<="&EOMONTH(TODAY(),0))</code></p>
+                                </div>
+                                <div class="bg-purple-50 p-3 rounded-lg">
+                                    <p><strong>Tahun ini:</strong> <code>=AVERAGEIFS(C:C,A:A,">="&DATE(YEAR(TODAY()),1,1))</code></p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <p class="text-sm text-gray-500">💡 Operator perbandingan adalah dasar dari semua fungsi kondisional. Kuasai ini untuk membuat formula yang powerful</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Perbandingan Section -->
+    <section id="perbandingan" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">⚖️ Perbandingan Fungsi</h2>
+                <p class="text-xl text-gray-600">Memahami perbedaan dan kapan menggunakan fungsi yang tepat</p>
+            </div>
+
+            <!-- IF vs IFS Comparison -->
+            <div class="mb-16">
+                <h3 class="text-2xl font-bold text-purple-600 mb-8 flex items-center">
+                    <span class="text-3xl mr-3">🔀</span>
+                    IF vs IFS - Kapan Menggunakan Yang Mana?
+                </h3>
+                
+                <div class="comparison-table rounded-xl p-8">
+                    <div class="grid lg:grid-cols-2 gap-6">
+                        <div class="bg-white rounded-lg p-6 shadow-lg">
+                            <h4 class="text-xl font-bold text-blue-600 mb-4">📝 Nested IF (Traditional)</h4>
+                            <div class="mb-4">
+                                <p class="text-sm font-semibold text-gray-700 mb-2">✅ Gunakan Ketika:</p>
+                                <ul class="text-sm text-gray-600 space-y-1">
+                                    <li>• Hanya 2-3 kondisi</li>
+                                    <li>• Kompatibilitas dengan Excel lama</li>
+                                    <li>• Logika sederhana</li>
+                                </ul>
+                            </div>
+                            <div class="bg-blue-50 p-3 rounded mb-4">
+                                <code class="text-blue-600 font-mono text-xs">
+                                    =IF(A1>=90,"A",IF(A1>=80,"B","C"))
+                                </code>
+                            </div>
+                            <div class="mb-4">
+                                <p class="text-sm font-semibold text-gray-700 mb-2">❌ Hindari Ketika:</p>
+                                <ul class="text-sm text-gray-600 space-y-1">
+                                    <li>• Lebih dari 3 kondisi</li>
+                                    <li>• Formula menjadi sulit dibaca</li>
+                                    <li>• Sering perlu dimodifikasi</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg p-6 shadow-lg">
+                            <h4 class="text-xl font-bold text-green-600 mb-4">🚀 IFS (Modern)</h4>
+                            <div class="mb-4">
+                                <p class="text-sm font-semibold text-gray-700 mb-2">✅ Gunakan Ketika:</p>
+                                <ul class="text-sm text-gray-600 space-y-1">
+                                    <li>• Banyak kondisi (4+)</li>
+                                    <li>• Perlu mudah dibaca</li>
+                                    <li>• Sering dimodifikasi</li>
+                                </ul>
+                            </div>
+                            <div class="bg-green-50 p-3 rounded mb-4">
+                                <code class="text-green-600 font-mono text-xs">
+                                    =IFS(A1>=90,"A",A1>=80,"B",TRUE,"C")
+                                </code>
+                            </div>
+                            <div class="mb-4">
+                                <p class="text-sm font-semibold text-gray-700 mb-2">❌ Hindari Ketika:</p>
+                                <ul class="text-sm text-gray-600 space-y-1">
+                                    <li>• Excel versi lama (< 2019)</li>
+                                    <li>• Hanya 1-2 kondisi sederhana</li>
+                                    <li>• Perlu kompatibilitas maksimal</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Side by Side Example -->
+                    <div class="mt-8">
+                        <h5 class="text-lg font-bold text-gray-800 mb-4">📊 Contoh Perbandingan: Sistem Grading</h5>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="bg-red-50 p-4 rounded-lg">
+                                <p class="font-semibold text-red-800 mb-2">❌ Nested IF (Sulit Dibaca):</p>
+                                <code class="text-red-600 font-mono text-xs block">
+                                    =IF(A1>=90,"A+",IF(A1>=85,"A",IF(A1>=80,"B+",IF(A1>=75,"B",IF(A1>=70,"C+",IF(A1>=65,"C",IF(A1>=60,"D","F")))))))
+                                </code>
+                            </div>
+                            <div class="bg-green-50 p-4 rounded-lg">
+                                <p class="font-semibold text-green-800 mb-2">✅ IFS (Mudah Dibaca):</p>
+                                <code class="text-green-600 font-mono text-xs block">
+                                    =IFS(A1>=90,"A+", A1>=85,"A", A1>=80,"B+", A1>=75,"B", A1>=70,"C+", A1>=65,"C", A1>=60,"D", TRUE,"F")
+                                </code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUM Family Comparison -->
+            <div class="mb-16">
+                <h3 class="text-2xl font-bold text-green-600 mb-8 flex items-center">
+                    <span class="text-3xl mr-3">🧮</span>
+                    SUM vs SUMIF vs SUMIFS - Pilih Yang Tepat
+                </h3>
+                
+                <div class="comparison-table rounded-xl p-8">
+                    <table class="excel-table w-full mb-6">
+                        <thead>
+                            <tr>
+                                <th>Fungsi</th>
+                                <th>Kapan Digunakan</th>
+                                <th>Contoh Kasus</th>
+                                <th>Formula</th>
+                                <th>Performance</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>SUM</strong></td>
+                                <td>Jumlah semua data dalam range</td>
+                                <td>Total penjualan bulan ini</td>
+                                <td>=SUM(A1:A100)</td>
+                                <td class="formula-result">⚡ Sangat Cepat</td>
+                            </tr>
+                            <tr>
+                                <td><strong>SUMIF</strong></td>
+                                <td>Jumlah dengan 1 kriteria</td>
+                                <td>Total penjualan produk "Laptop"</td>
+                                <td>=SUMIF(B:B,"Laptop",C:C)</td>
+                                <td class="formula-result">🚀 Cepat</td>
+                            </tr>
+                            <tr>
+                                <td><strong>SUMIFS</strong></td>
+                                <td>Jumlah dengan multiple kriteria</td>
+                                <td>Penjualan "Laptop" di "Jakarta" bulan "Jan"</td>
+                                <td>=SUMIFS(D:D,A:A,"Laptop",B:B,"Jakarta",C:C,"Jan")</td>
+                                <td class="formula-result">⏳ Sedang</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- Decision Tree -->
+                    <div class="bg-blue-50 p-6 rounded-lg">
+                        <h5 class="font-bold text-blue-800 mb-4">🌳 Decision Tree: Pilih Fungsi Yang Tepat</h5>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex items-center">
+                                <span class="w-4 h-4 bg-green-500 rounded-full mr-3"></span>
+                                <span><strong>Tidak ada kriteria?</strong> → Gunakan <code>SUM</code></span>
+                            </div>
+                            <div class="flex items-center">
+                                <span class="w-4 h-4 bg-blue-500 rounded-full mr-3"></span>
+                                <span><strong>1 kriteria?</strong> → Gunakan <code>SUMIF</code></span>
+                            </div>
+                            <div class="flex items-center">
+                                <span class="w-4 h-4 bg-purple-500 rounded-full mr-3"></span>
+                                <span><strong>2+ kriteria?</strong> → Gunakan <code>SUMIFS</code></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COUNT Family Comparison -->
+            <div class="mb-16">
+                <h3 class="text-2xl font-bold text-blue-600 mb-8 flex items-center">
+                    <span class="text-3xl mr-3">🔢</span>
+                    COUNT Family - Memahami Perbedaan
+                </h3>
+                
+                <div class="comparison-table rounded-xl p-8">
+                    <!-- Sample Data -->
+                    <div class="mb-6">
+                        <h5 class="font-bold text-gray-700 mb-3">📋 Contoh Data untuk Perbandingan:</h5>
+                        <table class="excel-table w-full mb-4">
+                            <thead>
+                                <tr>
+                                    <th>A</th>
+                                    <th>B</th>
+                                    <th>C</th>
+                                    <th>D</th>
+                                    <th>E</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>100</td>
+                                    <td>Jakarta</td>
+                                    <td></td>
+                                    <td>85</td>
+                                    <td>Lulus</td>
+                                </tr>
+                                <tr>
+                                    <td>200</td>
+                                    <td>Bandung</td>
+                                    <td>0</td>
+                                    <td>92</td>
+                                    <td>Lulus</td>
+                                </tr>
+                                <tr>
+                                    <td>ABC</td>
+                                    <td>Surabaya</td>
+                                    <td>150</td>
+                                    <td></td>
+                                    <td>Tidak Lulus</td>
+                                </tr>
+                                <tr>
+                                    <td></td>
+                                    <td></td>
+                                    <td>250</td>
+                                    <td>78</td>
+                                    <td>Lulus</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Function Comparison -->
+                    <table class="excel-table w-full mb-6">
+                        <thead>
+                            <tr>
+                                <th>Fungsi</th>
+                                <th>Yang Dihitung</th>
+                                <th>Formula (Range A1:A4)</th>
+                                <th>Hasil</th>
+                                <th>Penjelasan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>COUNT</strong></td>
+                                <td>Sel berisi angka</td>
+                                <td>=COUNT(A1:A4)</td>
+                                <td class="formula-result">2</td>
+                                <td>100, 200 (mengabaikan teks dan kosong)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>COUNTA</strong></td>
+                                <td>Sel tidak kosong</td>
+                                <td>=COUNTA(A1:A4)</td>
+                                <td class="formula-result">3</td>
+                                <td>100, 200, "ABC" (mengabaikan sel kosong)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>COUNTBLANK</strong></td>
+                                <td>Sel kosong</td>
+                                <td>=COUNTBLANK(A1:A4)</td>
+                                <td class="formula-result">1</td>
+                                <td>Hanya sel A4 yang kosong</td>
+                            </tr>
+                            <tr>
+                                <td><strong>COUNTIF</strong></td>
+                                <td>Sel sesuai kriteria</td>
+                                <td>=COUNTIF(E1:E4,"Lulus")</td>
+                                <td class="formula-result">3</td>
+                                <td>3 sel berisi "Lulus"</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- Use Cases -->
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <h6 class="font-bold text-green-800 mb-2">✅ Best Practices:</h6>
+                            <ul class="text-sm text-green-700 space-y-1">
+                                <li>• <strong>COUNT:</strong> Validasi data numerik</li>
+                                <li>• <strong>COUNTA:</strong> Menghitung responden survey</li>
+                                <li>• <strong>COUNTBLANK:</strong> Cek data yang belum diisi</li>
+                                <li>• <strong>COUNTIF:</strong> Analisis kategori</li>
+                            </ul>
+                        </div>
+                        <div class="bg-yellow-50 p-4 rounded-lg">
+                            <h6 class="font-bold text-yellow-800 mb-2">⚠️ Common Mistakes:</h6>
+                            <ul class="text-sm text-yellow-700 space-y-1">
+                                <li>• Menggunakan COUNT untuk data campuran</li>
+                                <li>• Lupa bahwa COUNTA menghitung teks</li>
+                                <li>• Tidak mempertimbangkan sel dengan formula</li>
+                                <li>• Mengabaikan spasi sebagai "tidak kosong"</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Logical Operators Comparison -->
+            <div class="mb-16">
+                <h3 class="text-2xl font-bold text-red-600 mb-8 flex items-center">
+                    <span class="text-3xl mr-3">🔗</span>
+                    AND vs OR - Logika yang Tepat
+                </h3>
+                
+                <div class="comparison-table rounded-xl p-8">
+                    <!-- Truth Table Comparison -->
+                    <div class="grid md:grid-cols-2 gap-8 mb-6">
+                        <div class="bg-white rounded-lg p-6 shadow-lg">
+                            <h4 class="text-lg font-bold text-blue-600 mb-4">🔒 AND - Semua Harus TRUE</h4>
+                            <table class="excel-table w-full mb-4">
+                                <thead>
+                                    <tr>
+                                        <th>Kondisi 1</th>
+                                        <th>Kondisi 2</th>
+                                        <th>AND Result</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="formula-true">TRUE</td>
+                                        <td class="formula-true">TRUE</td>
+                                        <td class="formula-true">TRUE</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="formula-true">TRUE</td>
+                                        <td class="formula-false">FALSE</td>
+                                        <td class="formula-false">FALSE</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="formula-false">FALSE</td>
+                                        <td class="formula-true">TRUE</td>
+                                        <td class="formula-false">FALSE</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="formula-false">FALSE</td>
+                                        <td class="formula-false">FALSE</td>
+                                        <td class="formula-false">FALSE</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <p class="text-sm text-blue-700"><strong>Gunakan untuk:</strong> Syarat ketat, semua kondisi harus terpenuhi</p>
+                        </div>
+
+                        <div class="bg-white rounded-lg p-6 shadow-lg">
+                            <h4 class="text-lg font-bold text-orange-600 mb-4">🔓 OR - Salah Satu TRUE Cukup</h4>
+                            <table class="excel-table w-full mb-4">
+                                <thead>
+                                    <tr>
+                                        <th>Kondisi 1</th>
+                                        <th>Kondisi 2</th>
+                                        <th>OR Result</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="formula-true">TRUE</td>
+                                        <td class="formula-true">TRUE</td>
+                                        <td class="formula-true">TRUE</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="formula-true">TRUE</td>
+                                        <td class="formula-false">FALSE</td>
+                                        <td class="formula-true">TRUE</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="formula-false">FALSE</td>
+                                        <td class="formula-true">TRUE</td>
+                                        <td class="formula-true">TRUE</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="formula-false">FALSE</td>
+                                        <td class="formula-false">FALSE</td>
+                                        <td class="formula-false">FALSE</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <p class="text-sm text-orange-700"><strong>Gunakan untuk:</strong> Alternatif, salah satu kondisi terpenuhi sudah cukup</p>
+                        </div>
+                    </div>
+
+                    <!-- Real World Examples -->
+                    <div class="mb-6">
+                        <h5 class="font-bold text-gray-700 mb-4">🌍 Contoh Dunia Nyata:</h5>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="bg-blue-50 p-4 rounded-lg">
+                                <h6 class="font-bold text-blue-800 mb-2">🔒 Gunakan AND Ketika:</h6>
+                                <ul class="text-sm text-blue-700 space-y-2">
+                                    <li><strong>Bonus Karyawan:</strong> Nilai ≥85 DAN Absen ≥95%</li>
+                                    <li><strong>Kredit Approval:</strong> Gaji ≥5jt DAN Credit Score ≥700</li>
+                                    <li><strong>Scholarship:</strong> IPK ≥3.5 DAN Aktif Organisasi</li>
+                                    <li><strong>VIP Customer:</strong> Pembelian ≥10jt DAN Member ≥2 tahun</li>
+                                </ul>
+                            </div>
+                            <div class="bg-orange-50 p-4 rounded-lg">
+                                <h6 class="font-bold text-orange-800 mb-2">🔓 Gunakan OR Ketika:</h6>
+                                <ul class="text-sm text-orange-700 space-y-2">
+                                    <li><strong>Diskon:</strong> Member VIP ATAU Pembelian >1jt</li>
+                                    <li><strong>Lulus:</strong> Nilai ≥70 ATAU Remedial ≥75</li>
+                                    <li><strong>Priority Support:</strong> Enterprise ATAU Premium customer</li>
+                                    <li><strong>Free Shipping:</strong> Jakarta ATAU Pembelian >500rb</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Complex Logic -->
+                    <div class="bg-purple-50 p-6 rounded-lg">
+                        <h5 class="font-bold text-purple-800 mb-3">🧠 Logika Kompleks - Kombinasi AND & OR:</h5>
+                        <div class="space-y-3 text-sm">
+                            <div class="bg-white p-3 rounded">
+                                <p><strong>Promosi Manager:</strong></p>
+                                <code class="text-purple-600 font-mono text-xs">
+                                    =IF(AND(OR(B1="Senior",B1="Lead"),C1>=3,D1>=85),"Eligible","Not Eligible")
+                                </code>
+                                <p class="text-xs text-gray-600 mt-1">Kondisi: (Senior ATAU Lead) DAN (Pengalaman ≥3 tahun) DAN (Performance ≥85)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Aplikasi Dunia Kerja -->
+    <section id="aplikasi-kerja" class="py-20 bg-blue-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">🏢 Aplikasi di Dunia Kerja</h2>
+                <p class="text-xl text-gray-600">Bagaimana fungsi logika & perhitungan Excel membantu pekerjaan sehari-hari</p>
+            </div>
+
+            <!-- Sales & Marketing -->
+            <div class="mb-16">
+                <h3 class="text-2xl font-bold text-red-600 mb-8 flex items-center">
+                    <span class="text-3xl mr-3">📈</span>
+                    Sales & Marketing
+                </h3>
+                
+                <div class="grid lg:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">🎯 Commission Calculator</h4>
+                        <p class="text-gray-600 mb-4">Sistem komisi bertingkat berdasarkan pencapaian target</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <p class="text-sm font-semibold mb-2">Formula Komisi:</p>
+                            <code class="text-blue-600 font-mono text-xs">
+                                =IFS(B2>=150000000,A2*0.08, B2>=100000000,A2*0.06, B2>=50000000,A2*0.04, TRUE,A2*0.02)
+                            </code>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded border-l-4 border-green-400">
+                            <p class="text-sm text-green-700"><strong>Manfaat:</strong> Otomasi perhitungan komisi, transparansi untuk sales team</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">📊 Customer Segmentation</h4>
+                        <p class="text-gray-600 mb-4">Kategorisasi customer berdasarkan value dan behavior</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <p class="text-sm font-semibold mb-2">Segmentasi Customer:</p>
+                            <code class="text-blue-600 font-mono text-xs">
+                                =IFS(AND(C2>10000000,D2>10),"VIP", AND(C2>5000000,D2>5),"Premium", C2>1000000,"Regular", TRUE,"Basic")
+                            </code>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded border-l-4 border-green-400">
+                            <p class="text-sm text-green-700"><strong>Manfaat:</strong> Personalisasi marketing, strategi retention yang tepat sasaran</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">💰 Dynamic Pricing</h4>
+                        <p class="text-gray-600 mb-4">Penetapan harga berdasarkan volume dan customer tier</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <p class="text-sm font-semibold mb-2">Harga Dinamis:</p>
+                            <code class="text-blue-600 font-mono text-xs">
+                                =IF(AND(B2="VIP",C2>=100),D2*0.8, IF(AND(B2="Premium",C2>=50),D2*0.9, IF(C2>=20,D2*0.95,D2)))
+                            </code>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded border-l-4 border-green-400">
+                            <p class="text-sm text-green-700"><strong>Manfaat:</strong> Optimasi margin, insentif untuk bulk purchase</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">📈 Sales Performance Dashboard</h4>
+                        <p class="text-gray-600 mb-4">Monitoring real-time performance vs target</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <p class="text-sm font-semibold mb-2">Performance Metrics:</p>
+                            <code class="text-blue-600 font-mono text-xs">
+                                Achievement: =SUMIF(Sales_Team,A2,Actual_Sales)/SUMIF(Sales_Team,A2,Target_Sales)*100<br>
+                                Status: =IF(B2>=100,"🎉 Target Achieved",IF(B2>=80,"⚠️ Close","❌ Below Target"))
+                            </code>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded border-l-4 border-green-400">
+                            <p class="text-sm text-green-700"><strong>Manfaat:</strong> Monitoring real-time, early warning system untuk underperformance</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Finance & Accounting -->
+            <div class="mb-16">
+                <h3 class="text-2xl font-bold text-green-600 mb-8 flex items-center">
+                    <span class="text-3xl mr-3">💰</span>
+                    Finance & Accounting
+                </h3>
+                
+                <div class="grid lg:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">📊 Budget Variance Analysis</h4>
+                        <p class="text-gray-600 mb-4">Analisis selisih budget vs actual dengan alert system</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <p class="text-sm font-semibold mb-2">Variance Analysis:</p>
+                            <code class="text-blue-600 font-mono text-xs">
+                                Variance %: =(Actual-Budget)/Budget*100<br>
+                                Status: =IFS(ABS(C2)<=5,"✅ On Track", ABS(C2)<=15,"⚠️ Monitor", TRUE,"🚨 Action Required")
+                            </code>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded border-l-4 border-green-400">
+                            <p class="text-sm text-green-700"><strong>Manfaat:</strong> Early warning system, kontrol budget yang ketat</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">💳 Credit Risk Assessment</h4>
+                        <p class="text-gray-600 mb-4">Penilaian risiko kredit berdasarkan multiple criteria</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <p class="text-sm font-semibold mb-2">Risk Scoring:</p>
+                            <code class="text-blue-600 font-mono text-xs">
+                                =IFS(AND(B2>=700,C2>=5000000,D2<30),"Low Risk", AND(B2>=600,C2>=3000000,D2<50),"Medium Risk", TRUE,"High Risk")
+                            </code>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded border-l-4 border-green-400">
+                            <p class="text-sm text-green-700"><strong>Manfaat:</strong> Otomasi approval process, minimasi bad debt</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">📈 Financial Ratios Dashboard</h4>
+                        <p class="text-gray-600 mb-4">Monitoring kesehatan keuangan dengan ratio analysis</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <p class="text-sm font-semibold mb-2">Financial Health Check:</p>
+                            <code class="text-blue-600 font-mono text-xs">
+                                Current Ratio: =IFERROR(Current_Assets/Current_Liabilities,"N/A")<br>
+                                Health: =IFS(B2>=2,"Excellent", B2>=1.5,"Good", B2>=1,"Fair", TRUE,"Poor")
+                            </code>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded border-l-4 border-green-400">
+                            <p class="text-sm text-green-700"><strong>Manfaat:</strong> Monitoring kesehatan keuangan real-time, decision support</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">🏦 Cash Flow Forecasting</h4>
+                        <p class="text-gray-600 mb-4">Prediksi cash flow dengan scenario analysis</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <p class="text-sm font-semibold mb-2">Cash Flow Projection:</p>
+                            <code class="text-blue-600 font-mono text-xs">
+                                Projected CF: =SUMIFS(Receivables,Due_Date,"<="&EOMONTH(TODAY(),1))-SUMIFS(Payables,Due_Date,"<="&EOMONTH(TODAY(),1))<br>
+                                Alert: =IF(B2<1000000,"🚨 Cash Flow Alert","✅ Healthy")
+                            </code>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded border-l-4 border-green-400">
+                            <p class="text-sm text-green-700"><strong>Manfaat:</strong> Prediksi cash crunch, optimasi working capital</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HR & Operations -->
+            <div class="mb-16">
+                <h3 class="text-2xl font-bold text-purple-600 mb-8 flex items-center">
+                    <span class="text-3xl mr-3">👥</span>
+                    HR & Operations
+                </h3>
+                
+                <div class="grid lg:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">⭐ Performance Appraisal System</h4>
+                        <p class="text-gray-600 mb-4">Sistem penilaian kinerja dengan multiple criteria</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <p class="text-sm font-semibold mb-2">Performance Rating:</p>
+                            <code class="text-blue-600 font-mono text-xs">
+                                Overall Score: =AVERAGE(B2:F2)<br>
+                                Rating: =IFS(G2>=90,"Outstanding", G2>=80,"Exceeds", G2>=70,"Meets", G2>=60,"Below", TRUE,"Unsatisfactory")
+                            </code>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded border-l-4 border-green-400">
+                            <p class="text-sm text-green-700"><strong>Manfaat:</strong> Objektifitas penilaian, basis untuk promosi dan bonus</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">💰 Payroll Automation</h4>
+                        <p class="text-gray-600 mb-4">Otomasi perhitungan gaji dengan berbagai komponen</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <p class="text-sm font-semibold mb-2">Salary Calculation:</p>
+                            <code class="text-blue-600 font-mono text-xs">
+                                Overtime: =IF(C2>40,(C2-40)*D2*1.5,0)<br>
+                                Tax: =IFS(E2<=5000000,0, E2<=25000000,E2*0.05, E2<=50000000,E2*0.15, TRUE,E2*0.25)
+                            </code>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded border-l-4 border-green-400">
+                            <p class="text-sm text-green-700"><strong>Manfaat:</strong> Akurasi perhitungan, compliance dengan regulasi</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">📊 Attendance Analytics</h4>
+                        <p class="text-gray-600 mb-4">Analisis kehadiran dan produktivitas karyawan</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <p class="text-sm font-semibold mb-2">Attendance Metrics:</p>
+                            <code class="text-blue-600 font-mono text-xs">
+                                Attendance Rate: =COUNTIFS(Employee,A2,Status,"Present")/COUNTIF(Employee,A2)*100<br>
+                                Performance: =IFS(B2>=95,"Excellent", B2>=90,"Good", B2>=85,"Average", TRUE,"Poor")
+                            </code>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded border-l-4 border-green-400">
+                            <p class="text-sm text-green-700"><strong>Manfaat:</strong> Identifikasi pola absensi, early intervention untuk masalah attendance</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">🎯 Training Effectiveness</h4>
+                        <p class="text-gray-600 mb-4">Evaluasi efektivitas program training dan development</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <p class="text-sm font-semibold mb-2">Training ROI:</p>
+                            <code class="text-blue-600 font-mono text-xs">
+                                Improvement: =(Post_Score-Pre_Score)/Pre_Score*100<br>
+                                Effectiveness: =IFS(C2>=30,"High Impact", C2>=15,"Moderate", C2>=5,"Low", TRUE,"No Impact")
+                            </code>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded border-l-4 border-green-400">
+                            <p class="text-sm text-green-700"><strong>Manfaat:</strong> Optimasi program training, ROI measurement yang akurat</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Operations & Supply Chain -->
+            <div class="mb-16">
+                <h3 class="text-2xl font-bold text-blue-600 mb-8 flex items-center">
+                    <span class="text-3xl mr-3">⚙️</span>
+                    Operations & Supply Chain
+                </h3>
+                
+                <div class="grid lg:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">📦 Inventory Management</h4>
+                        <p class="text-gray-600 mb-4">Sistem manajemen inventory dengan reorder point otomatis</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <p class="text-sm font-semibold mb-2">Inventory Control:</p>
+                            <code class="text-blue-600 font-mono text-xs">
+                                Reorder Alert: =IF(B2<=C2,"🚨 REORDER NOW",IF(B2<=C2*1.2,"⚠️ Low Stock","✅ OK"))<br>
+                                Order Qty: =IF(B2<=C2,D2-B2,0)
+                            </code>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded border-l-4 border-green-400">
+                            <p class="text-sm text-green-700"><strong>Manfaat:</strong> Mencegah stockout, optimasi carrying cost</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">🚚 Delivery Performance</h4>
+                        <p class="text-gray-600 mb-4">Monitoring on-time delivery dan supplier performance</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <p class="text-sm font-semibold mb-2">Delivery Metrics:</p>
+                            <code class="text-blue-600 font-mono text-xs">
+                                On Time: =IF(C2<=D2,"Yes","No")<br>
+                                Supplier Rating: =COUNTIFS(Supplier,A2,OnTime,"Yes")/COUNTIF(Supplier,A2)*100
+                            </code>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded border-l-4 border-green-400">
+                            <p class="text-sm text-green-700"><strong>Manfaat:</strong> Evaluasi supplier, improvement delivery performance</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">🔧 Quality Control</h4>
+                        <p class="text-gray-600 mb-4">Sistem quality control dengan statistical process control</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <p class="text-sm font-semibold mb-2">Quality Metrics:</p>
+                            <code class="text-blue-600 font-mono text-xs">
+                                Defect Rate: =COUNTIFS(Batch,A2,Status,"Defect")/COUNTIF(Batch,A2)*100<br>
+                                Quality Grade: =IFS(B2<=1,"A", B2<=3,"B", B2<=5,"C", TRUE,"D")
+                            </code>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded border-l-4 border-green-400">
+                            <p class="text-sm text-green-700"><strong>Manfaat:</strong> Kontrol kualitas real-time, continuous improvement</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">⚡ Production Efficiency</h4>
+                        <p class="text-gray-600 mb-4">Monitoring efisiensi produksi dan utilization rate</p>
+                        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                            <p class="text-sm font-semibold mb-2">Efficiency Metrics:</p>
+                            <code class="text-blue-600 font-mono text-xs">
+                                Efficiency: =C2/B2*100<br>
+                                Performance: =IFS(D2>=95,"Excellent", D2>=85,"Good", D2>=75,"Average", TRUE,"Poor")
+                            </code>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded border-l-4 border-green-400">
+                            <p class="text-sm text-green-700"><strong>Manfaat:</strong> Optimasi produksi, identifikasi bottleneck</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latihan Interaktif -->
+    <section id="latihan" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">🎯 Latihan Interaktif</h2>
+                <p class="text-xl text-gray-600">Uji pemahaman Anda dengan kuis komprehensif!</p>
+            </div>
+
+            <div id="quiz-container" class="bg-gray-50 rounded-xl p-8">
+                <div id="current-question" class="quiz-question">
+                    <!-- Questions will be dynamically loaded here -->
+                </div>
+
+                <div id="quiz-result" class="text-center hidden">
+                    <div class="text-6xl mb-4">🎉</div>
+                    <h3 class="text-2xl font-bold text-green-600 mb-4">Selamat! Anda telah menyelesaikan kuis!</h3>
+                    <p class="text-gray-600 mb-6">Skor Anda: <span id="final-score" class="font-bold text-green-600"></span></p>
+                    <button onclick="restartQuiz()" class="bg-purple-500 hover:bg-purple-600 text-white font-bold py-3 px-6 rounded-lg transition-colors">
+                        Ulangi Kuis
+                    </button>
+                </div>
+
+                <div id="quiz-navigation" class="flex justify-between mt-8">
+                    <button id="prev-btn" onclick="previousQuestion()" class="bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-6 rounded-lg transition-colors hidden">
+                        ← Sebelumnya
+                    </button>
+                    <div id="question-counter" class="flex items-center text-gray-600 font-semibold">
+                        Pertanyaan <span id="current-num">1</span> dari <span id="total-num">5</span>
+                    </div>
+                    <button id="next-btn" onclick="nextQuestion()" class="bg-purple-500 hover:bg-purple-600 text-white font-bold py-2 px-6 rounded-lg transition-colors ml-auto hidden">
+                        Selanjutnya →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Quiz Questions Database
+        const questionBank = [
+            {
+                question: "Fungsi apa yang paling tepat untuk membuat sistem grading dengan banyak kriteria?",
+                options: ["=IF bertingkat", "=IFS", "=SWITCH", "=CHOOSE"],
+                correct: 1,
+                explanation: "IFS lebih mudah dibaca dan di-maintain untuk multiple conditions dibanding nested IF."
+            },
+            {
+                question: "Untuk menghitung total penjualan produk 'Laptop' di region 'Jakarta', formula yang tepat adalah?",
+                options: ["=SUMIF(A:A,'Laptop',C:C)", "=SUMIFS(C:C,A:A,'Laptop',B:B,'Jakarta')", "=SUM(IF(A:A='Laptop',C:C))", "=COUNTIFS(A:A,'Laptop',B:B,'Jakarta')"],
+                correct: 1,
+                explanation: "SUMIFS digunakan untuk menjumlahkan dengan multiple criteria (produk DAN region)."
+            },
+            {
+                question: "Perbedaan utama antara COUNT dan COUNTA adalah?",
+                options: ["COUNT menghitung sel kosong, COUNTA menghitung sel berisi", "COUNT menghitung angka, COUNTA menghitung semua sel tidak kosong", "Tidak ada perbedaan", "COUNT lebih cepat dari COUNTA"],
+                correct: 1,
+                explanation: "COUNT hanya menghitung sel berisi angka, COUNTA menghitung semua sel yang tidak kosong (termasuk teks)."
+            },
+            {
+                question: "Kapan sebaiknya menggunakan IFERROR?",
+                options: ["Hanya untuk error #DIV/0!", "Untuk semua jenis error Excel", "Hanya untuk VLOOKUP", "Tidak perlu digunakan"],
+                correct: 1,
+                explanation: "IFERROR menangani semua jenis error Excel (#DIV/0!, #VALUE!, #N/A, #REF!, dll) dengan nilai alternatif."
+            },
+            {
+                question: "Dalam logika AND(TRUE, FALSE, TRUE), hasilnya adalah?",
+                options: ["TRUE", "FALSE", "ERROR", "Tergantung kondisi"],
+                correct: 1,
+                explanation: "AND memerlukan SEMUA kondisi TRUE. Jika ada satu FALSE, hasilnya FALSE."
+            },
+            {
+                question: "Formula =AVERAGEIF(A:A,'>100',B:B) akan menghitung?",
+                options: ["Rata-rata semua nilai di kolom B", "Rata-rata nilai di B dimana A > 100", "Jumlah sel di A yang > 100", "Error karena syntax salah"],
+                correct: 1,
+                explanation: "AVERAGEIF menghitung rata-rata nilai di kolom B dimana kondisi di kolom A terpenuhi (>100)."
+            },
+            {
+                question: "Operator '<>' dalam Excel berarti?",
+                options: ["Lebih kecil dari", "Lebih besar dari", "Tidak sama dengan", "Kurang dari sama dengan"],
+                correct: 2,
+                explanation: "Operator <> berarti 'tidak sama dengan' atau 'not equal to'."
+            },
+            {
+                question: "Untuk bonus karyawan dengan syarat: (Manager ATAU Senior) DAN (Performa >= 85), formula yang benar adalah?",
+                options: ["=IF(AND(OR(A1='Manager',A1='Senior'),B1>=85),'Bonus','Tidak')", "=IF(OR(AND(A1='Manager',A1='Senior'),B1>=85),'Bonus','Tidak')", "=IF(A1='Manager' OR A1='Senior' AND B1>=85,'Bonus','Tidak')", "=AND(OR(A1='Manager',A1='Senior'),B1>=85)"],
+                correct: 0,
+                explanation: "Gunakan AND untuk menggabungkan kondisi yang harus terpenuhi semua, OR untuk alternatif dalam kondisi jabatan."
+            },
+            {
+                question: "Fungsi SUMIFS berbeda dengan SUMIF karena?",
+                options: ["SUMIFS lebih cepat", "SUMIFS bisa multiple criteria", "SUMIFS untuk teks saja", "Tidak ada perbedaan"],
+                correct: 1,
+                explanation: "SUMIFS memungkinkan multiple criteria, sedangkan SUMIF hanya satu criteria."
+            },
+            {
+                question: "Dalam formula =IFS(A1>=90,'A', A1>=80,'B', TRUE,'C'), fungsi TRUE adalah?",
+                options: ["Error", "Kondisi default/else", "Kondisi pertama", "Tidak diperlukan"],
+                correct: 1,
+                explanation: "TRUE dalam IFS berfungsi sebagai kondisi default (else) yang selalu terpenuhi jika kondisi lain tidak memenuhi."
+            },
+            {
+                question: "Formula =COUNTIFS(A:A,'Jakarta',B:B,'>1000000') akan menghitung?",
+                options: ["Jumlah penjualan Jakarta > 1 juta", "Rata-rata penjualan Jakarta", "Jumlah transaksi Jakarta dengan nilai > 1 juta", "Total nilai penjualan Jakarta"],
+                correct: 2,
+                explanation: "COUNTIFS menghitung jumlah baris/transaksi yang memenuhi semua criteria (Jakarta DAN nilai > 1 juta)."
+            },
+            {
+                question: "Keuntungan utama menggunakan IFERROR adalah?",
+                options: ["Membuat formula lebih cepat", "Menghindari tampilan error yang mengganggu user", "Mengurangi ukuran file", "Membuat formula lebih pendek"],
+                correct: 1,
+                explanation: "IFERROR membuat spreadsheet lebih user-friendly dengan mengganti error message dengan pesan yang lebih informatif."
+            },
+            {
+                question: "Dalam OR(FALSE, FALSE, TRUE), hasilnya adalah?",
+                options: ["FALSE", "TRUE", "ERROR", "Depends"],
+                correct: 1,
+                explanation: "OR memerlukan minimal SATU kondisi TRUE. Jika ada satu TRUE, hasilnya TRUE."
+            },
+            {
+                question: "Formula =AVERAGEIFS(C:C,A:A,'Laptop',B:B,'Q1') menghitung?",
+                options: ["Total penjualan Laptop Q1", "Jumlah transaksi Laptop Q1", "Rata-rata penjualan Laptop di Q1", "Persentase penjualan Laptop Q1"],
+                correct: 2,
+                explanation: "AVERAGEIFS menghitung rata-rata nilai di kolom C dimana A='Laptop' DAN B='Q1'."
+            },
+            {
+                question: "Kapan sebaiknya menggunakan nested IF dibanding IFS?",
+                options: ["Selalu gunakan nested IF", "Ketika hanya ada 2-3 kondisi sederhana", "Ketika ada banyak kondisi", "Tidak pernah gunakan nested IF"],
+                correct: 1,
+                explanation: "Nested IF masih praktis untuk 2-3 kondisi sederhana dan memiliki kompatibilitas lebih baik dengan Excel versi lama."
+            },
+            {
+                question: "Formula =SUMIF(A:A,'<>Jakarta',B:B) akan menjumlahkan?",
+                options: ["Semua penjualan Jakarta", "Penjualan selain Jakarta", "Error karena syntax salah", "Semua penjualan"],
+                correct: 1,
+                explanation: "Operator <> berarti 'tidak sama dengan', jadi formula ini menjumlahkan penjualan dari semua region kecuali Jakarta."
+            },
+            {
+                question: "Dalam sistem komisi bertingkat, fungsi yang paling tepat adalah?",
+                options: ["IF bertingkat", "IFS", "VLOOKUP", "SWITCH"],
+                correct: 1,
+                explanation: "IFS sangat cocok untuk sistem bertingkat karena mudah dibaca dan dimodifikasi untuk berbagai level komisi."
+            },
+            {
+                question: "Formula =NOT(AND(A1>100, B1<50)) equivalent dengan?",
+                options: ["=OR(A1<=100, B1>=50)", "=AND(A1<=100, B1>=50)", "=OR(A1>100, B1<50)", "=NOT(OR(A1>100, B1<50))"],
+                correct: 0,
+                explanation: "NOT(AND) = OR(NOT). Jadi NOT(AND(A1>100, B1<50)) = OR(A1<=100, B1>=50) berdasarkan hukum De Morgan."
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let selectedQuestions = [];
+        let score = 0;
+        let totalQuestions = 5;
+        let currentAnswer = null;
+
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        function initializeQuiz() {
+            // Select random questions
+            const shuffledQuestions = shuffleArray(questionBank);
+            selectedQuestions = shuffledQuestions.slice(0, totalQuestions);
+            
+            // Reset quiz state
+            currentQuestionIndex = 0;
+            score = 0;
+            currentAnswer = null;
+            
+            // Update counter
+            document.getElementById('total-num').textContent = totalQuestions;
+            
+            // Load first question
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const question = selectedQuestions[currentQuestionIndex];
+            const questionContainer = document.getElementById('current-question');
+            
+            // Shuffle options
+            const shuffledOptions = question.options.map((option, index) => ({
+                text: option,
+                isCorrect: index === question.correct
+            }));
+            
+            // Shuffle the options array
+            const shuffledOptionsArray = shuffleArray(shuffledOptions);
+            
+            questionContainer.innerHTML = `
+                <h3 class="text-xl font-bold text-gray-800 mb-6">Pertanyaan ${currentQuestionIndex + 1}: ${question.question}</h3>
+                <div class="space-y-3">
+                    ${shuffledOptionsArray.map((option, index) => `
+                        <div class="quiz-option border-2 border-gray-300 rounded-lg p-4" onclick="selectAnswer(this, ${option.isCorrect})">
+                            ${String.fromCharCode(65 + index)}. ${option.text}
+                        </div>
+                    `).join('')}
+                </div>
+                <div id="explanation" class="mt-6 p-4 bg-blue-50 rounded-lg hidden">
+                    <p class="text-blue-800"><strong>Penjelasan:</strong> ${question.explanation}</p>
+                </div>
+            `;
+            
+            // Update question counter
+            document.getElementById('current-num').textContent = currentQuestionIndex + 1;
+            
+            // Update navigation buttons
+            updateNavigation();
+        }
+
+        function selectAnswer(element, isCorrect) {
+            // Prevent multiple selections
+            if (currentAnswer !== null) return;
+            
+            currentAnswer = isCorrect;
+            
+            // Disable all options
+            const allOptions = element.parentNode.querySelectorAll('.quiz-option');
+            allOptions.forEach(option => {
+                option.style.pointerEvents = 'none';
+            });
+
+            // Mark the selected answer
+            if (isCorrect) {
+                element.classList.add('correct');
+                score++;
+            } else {
+                element.classList.add('incorrect');
+                // Show the correct answer
+                allOptions.forEach(option => {
+                    if (option.onclick.toString().includes('true')) {
+                        option.classList.add('correct');
+                    }
+                });
+            }
+
+            // Show explanation
+            document.getElementById('explanation').classList.remove('hidden');
+            
+            // Show next button
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < totalQuestions - 1) {
+                currentQuestionIndex++;
+                currentAnswer = null;
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                currentAnswer = null;
+                loadQuestion();
+            }
+        }
+
+        function updateNavigation() {
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            
+            // Show/hide previous button
+            if (currentQuestionIndex === 0) {
+                prevBtn.classList.add('hidden');
+            } else {
+                prevBtn.classList.remove('hidden');
+            }
+            
+            // Hide next button initially (shown after answer selection)
+            nextBtn.classList.add('hidden');
+            
+            // Update next button text
+            if (currentQuestionIndex === totalQuestions - 1) {
+                nextBtn.textContent = 'Selesai';
+            } else {
+                nextBtn.textContent = 'Selanjutnya →';
+            }
+        }
+
+        function showResults() {
+            // Hide current question and navigation
+            document.getElementById('current-question').classList.add('hidden');
+            document.getElementById('quiz-navigation').classList.add('hidden');
+            
+            // Show results
+            document.getElementById('quiz-result').classList.remove('hidden');
+            document.getElementById('final-score').textContent = `${score}/${totalQuestions}`;
+        }
+
+        function restartQuiz() {
+            // Hide results
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-navigation').classList.remove('hidden');
+            document.getElementById('current-question').classList.remove('hidden');
+            
+            // Initialize new quiz
+            initializeQuiz();
+        }
+
+        // Initialize quiz when page loads
+        window.addEventListener('load', function() {
+            initializeQuiz();
+        });
+
+        // Add fade-in animation on scroll
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.fade-in');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.style.animationDelay = '0.2s';
+                    element.style.animationFillMode = 'forwards';
+                }
+            });
+        }
+
+        window.addEventListener('scroll', animateOnScroll);
+        window.addEventListener('load', animateOnScroll);
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9927326dc0d36045',t:'MTc2MTExNzI1OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
